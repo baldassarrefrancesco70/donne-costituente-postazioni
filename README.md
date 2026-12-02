@@ -12,3 +12,5 @@ Pagina principale: https://baldassarrefrancesco70.github.io/donne-costituente-po
 ## Note
 
 Nomi e audio sono segnaposto. I suoni partono dopo il primo tocco.
+
+- `intro.html` — pannello di copertina interattivo: toccando un volto si apre la carta d'identità della costituente. Online: https://baldassarrefrancesco70.github.io/donne-costituente-postazioni/intro.html
