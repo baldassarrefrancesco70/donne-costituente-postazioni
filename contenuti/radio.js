@@ -74,3 +74,44 @@ window.RADIO_STAZIONI = [
     testo: ""
   }
 ];
+
+
+/* =====================================================================
+   BANDA «INTERVISTE» — interviste doppie immaginarie
+   Stessa procedura: file in audio/radio/ con il nome indicato in "file".
+   Nel testo, ogni battuta va a capo (\n\n) con il nome di chi parla.
+   ===================================================================== */
+
+window.RADIO_INTERVISTE = [
+  {
+    data: "Dicembre 1947",
+    breve: "Federici · Iotti",
+    titolo: "Intervista doppia: Maria Federici e Nilde Iotti",
+    file: "audio/radio/int-01-federici-iotti.mp3",
+    nota: "Intervista immaginaria scritta dagli studenti. Le frasi tra virgolette sono parole autentiche di Maria Federici e Nilde Iotti; il resto è ricostruito. Lettura con voci sintetiche.",
+    // DA VERIFICARE prima della mostra: la citazione di Federici «la missione materna ed il lavoro casalingo…»
+    // va controllata sulla sua relazione alla Commissione dei 75 (volume della Camera, p. 115).
+    testo: "Questa è un’intervista immaginaria. Le frasi tra virgolette sono parole autentiche di Maria Federici e Nilde Iotti, tratte dai loro scritti e interventi. Il resto è una ricostruzione degli studenti.\n\n" +
+      "Intervistatore: Dicembre 1947. L’Assemblea Costituente ha appena approvato la Costituzione. Delle 21 donne elette nel giugno 1946, due hanno lavorato nella Commissione dei 75 sugli stessi temi: famiglia, lavoro, accesso alle cariche pubbliche. Vengono da storie e culture politiche molto diverse. Le intervistiamo insieme, con le stesse domande. Nome?\n\n" +
+      "Iotti: Nilde Iotti.\n\nFederici: Maria Federici.\n\n" +
+      "Intervistatore: Età?\n\nIotti: Ventisette anni.\n\nFederici: Quarantotto.\n\n" +
+      "Intervistatore: Partito?\n\nIotti: Partito comunista italiano.\n\nFederici: Democrazia cristiana.\n\n" +
+      "Intervistatore: Come siete arrivate alla Costituente?\n\n" +
+      "Iotti: Sono di Reggio Emilia. Mi sono laureata in lettere all’Università Cattolica di Milano e ho insegnato in un istituto tecnico. Durante l’occupazione tedesca sono entrata nella Resistenza: facevo la portaordini, poi sono diventata responsabile dei Gruppi di difesa della donna. Nel 1946 il Partito comunista mi ha candidata e sono stata eletta.\n\n" +
+      "Federici: Sono nata all’Aquila, mi sono laureata in lettere e ho insegnato. Il mio impegno nasce dal cattolicesimo sociale. Sono stata la prima presidente del Centro italiano femminile, il CIF, e la prima delegata femminile delle ACLI. La Democrazia cristiana mi ha candidata e sono stata eletta.\n\n" +
+      "Intervistatore: Che cosa significa tutelare la famiglia nella nuova Costituzione?\n\n" +
+      "Iotti: Nella relazione che ho presentato alla Commissione ho scritto che «nella vecchia legislazione e nel vecchio costume del nostro Paese la famiglia ha mantenuto finora una fisionomia che si può definire per certi aspetti antidemocratica». La donna, in particolare, «era ed è tuttora legata a condizioni arretrate che la pongono in stato di inferiorità». Per questo la Costituzione deve affermare l’uguaglianza giuridica dei coniugi.\n\n" +
+      "Federici: Per me significa prima di tutto dare alla famiglia le condizioni economiche per esistere: una casa, un salario familiare, assistenza, sgravi fiscali. E quando è una donna a mantenere la famiglia, deve avere tutti i diritti del lavoratore capofamiglia.\n\n" +
+      "Intervistatore: Come si concilia il lavoro della donna con la maternità?\n\n" +
+      "Iotti: Il lavoro è la strada dell’emancipazione: una donna che lavora è indipendente, in famiglia e nella società. Per questo la maternità non può restare un problema privato. Lo Stato deve proteggere la madre che lavora, perché non sia costretta a scegliere.\n\n" +
+      "Federici: La madre costretta a lavorare fuori casa va protetta con leggi precise: niente lavori gravosi, un riposo più lungo prima e dopo il parto, i permessi per l’allattamento, il salario intero e la conservazione del posto. Ma non dimentichiamo che «la missione materna ed il lavoro casalingo non sono meno importanti per la collettività di ogni altra possibile attività produttiva».\n\n" +
+      "Intervistatore: Qui le due strade si separano: per Iotti la libertà passa dal lavoro, per Federici il lavoro di casa vale quanto quello in fabbrica. L’articolo 37 terrà insieme le due idee: parità di diritti e di retribuzione per la donna lavoratrice, ma con condizioni di lavoro che le consentano «l’adempimento della sua essenziale funzione familiare». Uffici pubblici, cariche elettive, magistratura: perché le donne ne sono state escluse, e come si cambia?\n\n" +
+      "Iotti: Per secoli si è pensato che la donna dovesse restare chiusa in casa. Il voto lo abbiamo conquistato, ma non basta: ogni ufficio pubblico deve essere aperto alle donne alle stesse condizioni degli uomini.\n\n" +
+      "Federici: Ho chiesto che nessuna legge possa escludere le donne, magistratura compresa: l’unico criterio deve essere il merito. Alla Costituente ho detto: «Spero che sia l’ultima volta che una Costituzione debba menzionare, per rivendicarli, i diritti della donna; l’ultima volta che si debbano rivendicare alla donna i suoi diritti nei confronti dell’uomo».\n\n" +
+      "Intervistatore: Che cosa avete ottenuto, e che cosa resta da fare?\n\n" +
+      "Iotti: La Costituzione dice che i cittadini sono uguali «senza distinzione di sesso». È una conquista enorme. Ma i codici sono ancora quelli di prima: adesso bisogna cambiare le leggi, e il costume.\n\n" +
+      "Federici: Abbiamo scritto principi che metteranno in discussione molti articoli dei codici. Il lavoro non finisce con la Costituzione: bisogna tradurre quei principi in leggi concrete.\n\n" +
+      "Intervistatore: Ci vorranno anni. Le donne entreranno in magistratura solo nel 1963. La riforma del diritto di famiglia, che renderà davvero uguali marito e moglie, arriverà nel 1975."
+  }
+  /* Prossima intervista (Mattei · Penna): aggiungere qui, dopo una virgola, un blocco { … } come quello sopra. */
+];

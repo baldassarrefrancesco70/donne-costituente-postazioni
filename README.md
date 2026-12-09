@@ -27,6 +27,13 @@ Finché un file manca, la radio mostra il testo scritto. La trascrizione in `con
 
 Per aggiungere o cambiare una stazione si modifica solo `contenuti/radio.js` (data, titolo, testo, nome del file).
 
+La radio ha due bande, scelte con i tasti sotto la scala:
+
+- **Notiziari** (`RADIO_STAZIONI`): i notiziari ricostruiti, in ordine cronologico, file `01-…` – `06-…`;
+- **Interviste** (`RADIO_INTERVISTE`): le interviste doppie immaginarie, file `int-01-federici-iotti.mp3` e i successivi.
+
+Regola delle postazioni: il telefono fa sentire solo parole autentiche delle costituenti; la radio trasmette ricostruzioni degli studenti, sempre dichiarate come tali.
+
 ## Uso senza rete
 
 Aperta una volta online, la pagina salva una copia di sé e degli audio (`sw.js`): sul tablet, se il wifi cade, continua a funzionare. Dopo aver caricato nuovi audio, riaprire la pagina con la rete attiva, una volta, su ogni tablet.

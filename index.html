@@ -23,7 +23,7 @@
   main{padding:20px;min-height:calc(100vh - 70px);display:flex;align-items:center;justify-content:center}
   .view{display:none;width:100%}
   .view.on{display:flex}
-  .note{position:fixed;left:12px;bottom:10px;font-size:11px;color:#7D8690}
+  .note{padding:8px 16px 14px;font-size:11px;color:#7D8690}
 
   /* ---------- TELEFONO ---------- */
   #telefono{gap:40px;align-items:center;justify-content:center;flex-wrap:wrap}
@@ -96,6 +96,12 @@
   .radio-on .power{background:#E8B04A;color:#2B1A0E;border-color:#E8B04A}
   .onair .sub{display:block;opacity:.85;font-size:13px;margin-top:4px}
   .onair .warn{color:#F2C76E}
+  .bandkeys{display:flex;justify-content:center;gap:6px;margin:0 0 12px}
+  .bandkeys button{min-width:130px;min-height:46px;border:none;border-radius:4px 4px 8px 8px;background:#EFE4C8;color:#2E1D10;
+    font-family:Georgia,"Times New Roman",serif;font-size:14px;letter-spacing:.08em;text-transform:uppercase;
+    box-shadow:0 6px 0 #B9A27A,0 7px 0 #2E1D10;transform:translateY(0);transition:transform .08s,box-shadow .08s}
+  .bandkeys button[aria-pressed="true"]{transform:translateY(5px);box-shadow:0 1px 0 #B9A27A,0 2px 0 #2E1D10;background:#E8B04A}
+  .bandkeys button:focus-visible{outline:3px solid #E8B04A;outline-offset:3px}
   .txtrow{display:flex;justify-content:flex-end;margin-top:8px}
   .txtbtn{background:transparent;color:#E8D6AE;border:1px solid #6E4A2E;border-radius:999px;min-height:40px;padding:8px 14px;font-size:13px;font-weight:600}
   .txtbtn[aria-expanded="true"]{background:#E8D6AE;color:#2B1A0E}
@@ -179,6 +185,10 @@
         <div class="glass"></div>
         <div class="ticks" id="ticks"></div>
         <div class="needle" id="needle"></div>
+      </div>
+      <div class="bandkeys" role="group" aria-label="Banda">
+        <button type="button" data-band="0" aria-pressed="true">Notiziari</button>
+        <button type="button" data-band="1" aria-pressed="false">Interviste</button>
       </div>
       <div class="onair" id="onair" aria-live="polite"><span class="t">Radio spenta.</span> Premi «Accendi».</div>
       <div class="txtrow"><button class="txtbtn" type="button" id="txtBtn" aria-expanded="false" aria-controls="transcript">Leggi il testo</button></div>
@@ -420,9 +430,15 @@
   /* Le stazioni si leggono da contenuti/radio.js: qui non c'è nulla da modificare. */
   var CFG = (window.RADIO_STAZIONI && window.RADIO_STAZIONI.length) ? window.RADIO_STAZIONI
           : [{data:"—",breve:"—",titolo:"File contenuti/radio.js mancante",file:"",nota:"",testo:""}];
-  var STATIONS = CFG.map(function(c,i){
-    var n=CFG.length; return {c:c, v: n>1 ? Math.round(80 + i*840/(n-1)) : 500, state:"loading", el:null, node:null, gain:null, ended:false};
-  });
+  function makeStations(list){
+    return list.map(function(c,i){
+      var n=list.length; return {c:c, v: n>1 ? Math.round(80 + i*840/(n-1)) : 500, state:"loading", el:null, node:null, gain:null, ended:false};
+    });
+  }
+  var BANDS=[{nome:"Notiziari", st:makeStations(CFG)},
+             {nome:"Interviste", st:makeStations((window.RADIO_INTERVISTE && window.RADIO_INTERVISTE.length) ? window.RADIO_INTERVISTE : [])}];
+  var band=0, STATIONS=BANDS[0].st;
+  var ALL=BANDS[0].st.concat(BANDS[1].st);
   var tune=500, vol=0.6, on=false, current=null;
   var scale=document.getElementById("scale"), ticks=document.getElementById("ticks"), needle=document.getElementById("needle");
   var cabinet=document.getElementById("cabinet"), onair=document.getElementById("onair");
@@ -439,10 +455,15 @@
     var x=document.createElement("div"); x.className="freq"; x.style.left=(i/(arr.length-1)*100)+"%"; x.textContent=f; ticks.appendChild(x);
   });
   function esc(x){ return String(x==null?"":x).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];}); }
-  var stEls=STATIONS.map(function(s){
-    var d=document.createElement("div"); d.className="station"; d.style.left=(s.v/10)+"%";
-    d.innerHTML="<b>"+esc(s.c.breve)+"</b>"; d.title=s.c.titolo; ticks.appendChild(d); return d;
-  });
+  var stEls=[];
+  function drawStations(){
+    stEls.forEach(function(d){ d.remove(); });
+    stEls=STATIONS.map(function(s){
+      var d=document.createElement("div"); d.className="station"; d.style.left=(s.v/10)+"%";
+      d.innerHTML="<b>"+esc(s.c.breve)+"</b>"; d.title=s.c.titolo; ticks.appendChild(d); return d;
+    });
+  }
+  drawStations();
 
   /* --- caricamento dei file audio (come blob: funziona anche offline dopo il primo caricamento) --- */
   function setReady(s, src){
@@ -451,10 +472,11 @@
     el.addEventListener("error",function(){ if(s.state==="ready"){ s.state="missing"; s.el=null; status(); updateRadio(); } });
   }
   function status(){
-    var r=STATIONS.filter(function(s){return s.state==="ready";}).length, l=STATIONS.filter(function(s){return s.state==="loading";}).length;
-    note.textContent="Radio: audio pronti "+r+" su "+STATIONS.length+(l?" (caricamento…)":"")+" · Telefono: prototipo con segnaposto.";
+    function cnt(a,st){ return a.filter(function(s){return s.state===st;}).length; }
+    var l=cnt(ALL,"loading");
+    note.textContent="Radio: notiziari pronti "+cnt(BANDS[0].st,"ready")+" su "+BANDS[0].st.length+", interviste pronte "+cnt(BANDS[1].st,"ready")+" su "+BANDS[1].st.length+(l?" (caricamento…)":"")+" · Telefono: prototipo con segnaposto.";
   }
-  STATIONS.forEach(function(s){
+  ALL.forEach(function(s){
     if(!s.c.file){ s.state="missing"; return; }
     if(location.protocol==="file:"){
       var el=new Audio(); el.preload="auto";
@@ -494,7 +516,7 @@
     if(reset){ try{ s.el.currentTime=0; }catch(e){} s.ended=false; }
   }
   function unlockAll(){   // iPad/Safari: sblocca la riproduzione durante il tocco su «Accendi»
-    STATIONS.forEach(function(s){
+    ALL.forEach(function(s){
       if(!s.el) return;
       wire(s);
       var m=s.el.muted; s.el.muted=true;
@@ -548,7 +570,8 @@
     scale.setAttribute("aria-valuenow", Math.round(tune));
     tuneKnob.style.transform="rotate("+(tune*1.08)+"deg)";
     volKnob.style.transform="rotate("+(-135+vol*270)+"deg)";
-    var nr=nearest(), strength=Math.max(0,1-nr.d/45), tuned=nr.d<10, inRange=nr.d<36;
+    var nr=nearest(); if(!nr.s){ nr={s:{c:{},state:"missing"},d:1e9}; }
+    var strength=Math.max(0,1-nr.d/45), tuned=nr.d<10, inRange=nr.d<36;
     stEls.forEach(function(e,i){ e.classList.toggle("tuned", on && tuned && STATIONS[i]===nr.s); });
     eye(strength);
     var playing = on && warm>=1 && inRange && nr.s.state==="ready" && !nr.s.ended;
@@ -604,10 +627,22 @@
       warmT=setInterval(function(){ warm=Math.min(1,warm+0.05); updateRadio(); if(warm>=1) clearInterval(warmT); },80);
     } else {
       click(true); stopRadioAudio(); warm=0;
-      STATIONS.forEach(function(s){ stopStation(s,true); }); current=null;
+      ALL.forEach(function(s){ stopStation(s,true); }); current=null;
     }
     updateRadio();
   });
+
+  /* --- commutatore di banda --- */
+  var bandBtns=document.querySelectorAll(".bandkeys button");
+  bandBtns.forEach(function(b){ b.addEventListener("click",function(){
+    var k=+b.dataset.band; if(k===band) return;
+    audio(); click(true);
+    if(current){ stopStation(current,true); current=null; }
+    band=k; STATIONS=BANDS[band].st; drawStations();
+    bandBtns.forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true":"false"); });
+    if(!STATIONS.length){ setAir('<span class="t">Banda vuota.</span>'); }
+    updateRadio();
+  }); });
 
   function knobDrag(knob, apply){
     var active=false, last=0;
@@ -634,8 +669,8 @@
     var from=tune, t0=performance.now(), D=900;
     (function g(now){ var k=Math.min(1,(now-t0)/D), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; tune=from+(target-from)*e; updateRadio(); if(k<1) requestAnimationFrame(g); })(t0);
   }
-  document.getElementById("nextSt").addEventListener("click",function(){ audio(); var nx=STATIONS.find(function(s){return s.v>tune+5;}); glide(nx?nx.v:STATIONS[0].v); });
-  document.getElementById("prevSt").addEventListener("click",function(){ audio(); var pv=STATIONS.slice().reverse().find(function(s){return s.v<tune-5;}); glide(pv?pv.v:STATIONS[STATIONS.length-1].v); });
+  document.getElementById("nextSt").addEventListener("click",function(){ audio(); if(!STATIONS.length) return; var nx=STATIONS.find(function(s){return s.v>tune+5;}); glide(nx?nx.v:STATIONS[0].v); });
+  document.getElementById("prevSt").addEventListener("click",function(){ audio(); if(!STATIONS.length) return; var pv=STATIONS.slice().reverse().find(function(s){return s.v<tune-5;}); glide(pv?pv.v:STATIONS[STATIONS.length-1].v); });
   document.getElementById("fineL").addEventListener("click",function(){ tune=Math.max(0,tune-3); updateRadio(); });
   document.getElementById("fineR").addEventListener("click",function(){ tune=Math.min(1000,tune+3); updateRadio(); });
 
