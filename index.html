@@ -75,7 +75,7 @@
   .tick{position:absolute;bottom:34px;width:1px;background:#4A3A28}
   .freq{position:absolute;bottom:12px;transform:translateX(-50%);font-size:11px;color:#4A3A28;font-variant-numeric:tabular-nums}
   .station{position:absolute;top:10px;transform:translateX(-50%);text-align:center;font-family:Georgia,"Times New Roman",serif;color:#2E1D10;line-height:1.15}
-  .station b{display:block;font-size:14px}
+  .station b{display:block;font-size:16px;padding-top:6px}
   .station span{font-size:10px;color:#5C4A34}
   .station.tuned b{color:#9E2F2A}
   .needle{position:absolute;top:6px;bottom:6px;width:3px;margin-left:-1.5px;background:#B3261E;box-shadow:0 0 6px rgba(179,38,30,.5);left:50%}
@@ -94,13 +94,24 @@
   .eye svg{width:70px;height:70px}
   .power{background:#2B1A0E;color:#E8D6AE;border:1px solid #6E4A2E;border-radius:999px;padding:10px 18px;min-height:44px;font-size:13px;font-weight:600;letter-spacing:.06em}
   .radio-on .power{background:#E8B04A;color:#2B1A0E;border-color:#E8B04A}
+  .onair .sub{display:block;opacity:.85;font-size:13px;margin-top:4px}
+  .onair .warn{color:#F2C76E}
+  .txtrow{display:flex;justify-content:flex-end;margin-top:8px}
+  .txtbtn{background:transparent;color:#E8D6AE;border:1px solid #6E4A2E;border-radius:999px;min-height:40px;padding:8px 14px;font-size:13px;font-weight:600}
+  .txtbtn[aria-expanded="true"]{background:#E8D6AE;color:#2B1A0E}
+  .transcript{display:none;width:min(620px,92vw);background:var(--paper);color:var(--ink);border-radius:14px;padding:16px 20px;font-size:16px;line-height:1.55}
+  .transcript.on{display:block}
+  .transcript h3{margin:0 0 2px;font-size:18px}
+  .transcript .d{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .transcript p{margin:10px 0 0;white-space:pre-line}
+  .transcript .nt{font-size:13px;color:var(--muted);border-top:1px solid #DDD6C6;padding-top:8px;margin-top:12px}
   .fine{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
   .fine button{background:#262A30;color:#E9ECEF;border:1px solid #3A4048;border-radius:999px;min-height:44px;padding:10px 16px;font-size:14px;font-weight:600}
 </style>
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">Le donne della Costituente<small>Prototipo delle postazioni · interfaccia senza contenuti</small></div>
+  <div class="brand">Le donne della Costituente<small>Postazioni interattive · radio pronta per gli audio</small></div>
   <nav class="seg" aria-label="Postazioni">
     <a href="#telefono" id="tab-telefono">Telefono</a>
     <a href="#radio" id="tab-radio">Radio</a>
@@ -170,6 +181,7 @@
         <div class="needle" id="needle"></div>
       </div>
       <div class="onair" id="onair" aria-live="polite"><span class="t">Radio spenta.</span> Premi «Accendi».</div>
+      <div class="txtrow"><button class="txtbtn" type="button" id="txtBtn" aria-expanded="false" aria-controls="transcript">Leggi il testo</button></div>
       <div class="controls">
         <div class="knobwrap">
           <button class="knob" type="button" id="volKnob" aria-label="Volume: trascina in cerchio o usa le frecce"></button>
@@ -190,6 +202,7 @@
         </div>
       </div>
     </div>
+    <div class="transcript" id="transcript" aria-live="polite"></div>
     <div class="fine">
       <button type="button" id="prevSt">‹ Stazione precedente</button>
       <button type="button" id="fineL" aria-label="Sintonia fine a sinistra">‹</button>
@@ -198,7 +211,8 @@
     </div>
   </section>
 </main>
-<div class="note">Prototipo: nomi e audio sono segnaposto. I suoni sono generati dal browser, senza rete.</div>
+<div class="note" id="note">Telefono: prototipo con segnaposto.</div>
+<script src="contenuti/radio.js"></script>
 
 <script>
 (function(){
@@ -403,12 +417,19 @@
   PANNELLI.forEach(function(p){ var li=document.createElement("li"); li.innerHTML="<b>"+p.n+"</b><span>"+p.nome+"</span>"; ul.appendChild(li); });
 
   /* ================= RADIO ================= */
-  var STATIONS = PANNELLI.map(function(p,i){ return {p:p, v: 80 + i*120}; });   // 80…920 su 0–1000
-  var tune=500, vol=0.6, on=false;
+  /* Le stazioni si leggono da contenuti/radio.js: qui non c'è nulla da modificare. */
+  var CFG = (window.RADIO_STAZIONI && window.RADIO_STAZIONI.length) ? window.RADIO_STAZIONI
+          : [{data:"—",breve:"—",titolo:"File contenuti/radio.js mancante",file:"",nota:"",testo:""}];
+  var STATIONS = CFG.map(function(c,i){
+    var n=CFG.length; return {c:c, v: n>1 ? Math.round(80 + i*840/(n-1)) : 500, state:"loading", el:null, node:null, gain:null, ended:false};
+  });
+  var tune=500, vol=0.6, on=false, current=null;
   var scale=document.getElementById("scale"), ticks=document.getElementById("ticks"), needle=document.getElementById("needle");
   var cabinet=document.getElementById("cabinet"), onair=document.getElementById("onair");
   var tuneKnob=document.getElementById("tuneKnob"), volKnob=document.getElementById("volKnob"), powerBtn=document.getElementById("powerBtn");
   var eyeShadow=document.getElementById("eyeShadow"), eyeBase=document.getElementById("eyeBase");
+  var txtBtn=document.getElementById("txtBtn"), transcript=document.getElementById("transcript"), note=document.getElementById("note");
+  var useGraph = /^https?:$/.test(location.protocol);   // da file locale il filtro "d'epoca" non è disponibile
 
   for(var i=0;i<=100;i++){
     var t=document.createElement("div"); t.className="tick";
@@ -417,12 +438,73 @@
   [55,60,70,80,100,120,140,160].forEach(function(f,i,arr){
     var x=document.createElement("div"); x.className="freq"; x.style.left=(i/(arr.length-1)*100)+"%"; x.textContent=f; ticks.appendChild(x);
   });
+  function esc(x){ return String(x==null?"":x).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];}); }
   var stEls=STATIONS.map(function(s){
     var d=document.createElement("div"); d.className="station"; d.style.left=(s.v/10)+"%";
-    d.innerHTML="<b>N. "+s.p.n+"</b><span>"+(s.p.n==="2"?"Intro":"[nome]")+"</span>"; ticks.appendChild(d); return d;
+    d.innerHTML="<b>"+esc(s.c.breve)+"</b>"; d.title=s.c.titolo; ticks.appendChild(d); return d;
   });
 
-  // rumore e fischio
+  /* --- caricamento dei file audio (come blob: funziona anche offline dopo il primo caricamento) --- */
+  function setReady(s, src){
+    var el=new Audio(); el.preload="auto"; el.src=src; s.el=el; s.state="ready";
+    el.addEventListener("ended",function(){ s.ended=true; updateRadio(); });
+    el.addEventListener("error",function(){ if(s.state==="ready"){ s.state="missing"; s.el=null; status(); updateRadio(); } });
+  }
+  function status(){
+    var r=STATIONS.filter(function(s){return s.state==="ready";}).length, l=STATIONS.filter(function(s){return s.state==="loading";}).length;
+    note.textContent="Radio: audio pronti "+r+" su "+STATIONS.length+(l?" (caricamento…)":"")+" · Telefono: prototipo con segnaposto.";
+  }
+  STATIONS.forEach(function(s){
+    if(!s.c.file){ s.state="missing"; return; }
+    if(location.protocol==="file:"){
+      var el=new Audio(); el.preload="auto";
+      el.addEventListener("canplaythrough",function once(){ el.removeEventListener("canplaythrough",once); if(s.state!=="ready"){ s.state="loading"; setReady(s,s.c.file); status(); updateRadio(); } });
+      el.addEventListener("error",function(){ s.state="missing"; status(); updateRadio(); });
+      el.src=s.c.file; return;
+    }
+    fetch(s.c.file,{cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.blob(); })
+      .then(function(b){ if(!b.size) throw new Error("vuoto"); setReady(s, URL.createObjectURL(b)); status(); updateRadio(); })
+      .catch(function(){ s.state="missing"; status(); updateRadio(); });
+  });
+  status();
+
+  /* --- catena audio: voce filtrata "da radio d'epoca" --- */
+  function wire(s){
+    if(s.gain || !s.el) return !!s.gain;
+    if(!useGraph || !audio()) return false;
+    try{
+      s.node=ac.createMediaElementSource(s.el);
+      var hp=ac.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=280;
+      var lp=ac.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=3600;
+      var pk=ac.createBiquadFilter(); pk.type="peaking"; pk.frequency.value=1400; pk.gain.value=4; pk.Q.value=0.9;
+      s.gain=ac.createGain(); s.gain.gain.value=0;
+      s.node.connect(hp); hp.connect(pk); pk.connect(lp); lp.connect(s.gain); s.gain.connect(master);
+      return true;
+    }catch(e){ s.node=null; s.gain=null; return false; }
+  }
+  function setVoice(s, level){
+    if(!s.el) return;
+    if(wire(s)){ s.gain.gain.setTargetAtTime(level, ac.currentTime, 0.08); s.el.volume=1; }
+    else { s.el.volume=Math.max(0,Math.min(1,level)); }
+  }
+  function stopStation(s, reset){
+    if(!s || !s.el) return;
+    try{ s.el.pause(); }catch(e){}
+    if(s.gain) s.gain.gain.setTargetAtTime(0, ac.currentTime, 0.05);
+    if(reset){ try{ s.el.currentTime=0; }catch(e){} s.ended=false; }
+  }
+  function unlockAll(){   // iPad/Safari: sblocca la riproduzione durante il tocco su «Accendi»
+    STATIONS.forEach(function(s){
+      if(!s.el) return;
+      wire(s);
+      var m=s.el.muted; s.el.muted=true;
+      var p; try{ p=s.el.play(); }catch(e){}
+      var done=function(){ try{ s.el.pause(); s.el.currentTime=0; }catch(e){} s.el.muted=m; };
+      if(p && p.then) p.then(done,function(){ s.el.muted=m; }); else done();
+    });
+  }
+
+  /* --- rumore e fischio di sintonia --- */
   var nSrc=null, nFilt=null, nGain=null, wOsc=null, wGain=null;
   function startRadioAudio(){
     if(!audio()||nSrc) return;
@@ -439,13 +521,13 @@
     var a=nSrc, b=wOsc; setTimeout(function(){ try{a.stop();b.stop();}catch(e){} },600);
     nSrc=null; wOsc=null;
   }
-  var warm=0, warmT=0, airStart=0, airStation=null, airRaf=0;
+  var warm=0, warmT=0;
   function nearest(){
     var best=null, bd=1e9; STATIONS.forEach(function(s){ var d=Math.abs(s.v-tune); if(d<bd){bd=d;best=s;} });
     return {s:best,d:bd};
   }
   function eye(strength){
-    var span = on ? 100 - 88*strength : 360;           // apertura dell'ombra in gradi
+    var span = on ? 100 - 88*strength : 360;
     var a1=(-span/2)*Math.PI/180, a2=(span/2)*Math.PI/180, r=30;
     var x1=r*Math.sin(a1), y1=-r*Math.cos(a1), x2=r*Math.sin(a2), y2=-r*Math.cos(a2);
     var large = span>180?1:0;
@@ -453,37 +535,64 @@
     eyeBase.setAttribute("fill", on ? "#3FD17A" : "#0E2A18");
     eyeBase.setAttribute("opacity", on ? (0.55+0.45*warm).toFixed(2) : "1");
   }
+  function showTranscript(s){
+    if(!s){ transcript.innerHTML='<p>Sintonizza una stazione per leggere il testo della trasmissione.</p>'; return; }
+    transcript.innerHTML='<div class="d">'+esc(s.c.data)+'</div><h3>'+esc(s.c.titolo)+'</h3>'+
+      (s.c.testo ? '<p>'+esc(s.c.testo)+'</p>' : '<p><i>Testo in preparazione.</i></p>')+
+      (s.c.nota ? '<div class="nt">'+esc(s.c.nota)+'</div>' : '');
+  }
+  var lastHtml="";
+  function setAir(html){ if(html!==lastHtml){ onair.innerHTML=html; lastHtml=html; } }
   function updateRadio(){
     needle.style.left = "calc(18px + (100% - 36px) * "+(tune/1000)+")";
     scale.setAttribute("aria-valuenow", Math.round(tune));
     tuneKnob.style.transform="rotate("+(tune*1.08)+"deg)";
     volKnob.style.transform="rotate("+(-135+vol*270)+"deg)";
-    var nr=nearest(), strength=Math.max(0,1-nr.d/45), tuned=nr.d<10;
+    var nr=nearest(), strength=Math.max(0,1-nr.d/45), tuned=nr.d<10, inRange=nr.d<36;
     stEls.forEach(function(e,i){ e.classList.toggle("tuned", on && tuned && STATIONS[i]===nr.s); });
     eye(strength);
+    var playing = on && warm>=1 && inRange && nr.s.state==="ready" && !nr.s.ended;
     if(nSrc){
-      var t=ac.currentTime;
+      var t=ac.currentTime, voiceUp = playing ? strength : 0;
       nFilt.frequency.setTargetAtTime(900+(tune%137)*9,t,0.05);
-      nGain.gain.setTargetAtTime(on ? vol*warm*0.32*(tuned?0.04:(1-strength*0.85)) : 0, t, 0.06);
+      nGain.gain.setTargetAtTime(on ? vol*warm*0.32*(tuned ? (playing?0.03:0.06) : (1-strength*0.85)) : 0, t, 0.06);
       wOsc.frequency.setTargetAtTime(180+nr.d*45,t,0.03);
-      wGain.gain.setTargetAtTime(on && !tuned && nr.d<45 ? vol*warm*0.035*strength : 0, t, 0.05);
+      wGain.gain.setTargetAtTime(on && !tuned && nr.d<45 ? vol*warm*0.035*strength*(1-voiceUp*0.5) : 0, t, 0.05);
     }
-    if(!on){ onair.innerHTML='<span class="t">Radio spenta.</span> Premi «Accendi».'; airStation=null; return; }
-    if(warm<1){ onair.innerHTML='<span class="t">Le valvole si scaldano…</span>'; return; }
-    if(tuned){
-      if(airStation!==nr.s){ airStation=nr.s; airStart=performance.now(); if(audio()) click(true); }
-      onair.innerHTML='<span class="t">In onda · Pannello '+nr.s.p.n+' · '+nr.s.p.nome+'</span><div class="bar"><i id="airBar"></i></div>'+
-        '<span style="opacity:.8">[Qui parte l\'audio della lettura] · Lettura con voce sintetica di un brano tratto da [fonte]. Non è la voce di [nome].</span>';
-    } else {
-      airStation=null;
-      onair.innerHTML='<span class="t">Cerca una stazione…</span> Gira la manopola della sintonia finché l\'occhio magico si chiude.';
+    // gestione delle trasmissioni
+    if(current && (!playing || current!==nr.s)){ stopStation(current, !on || current!==nr.s); if(current!==nr.s) current=null; }
+    if(playing){
+      if(current!==nr.s){ current=nr.s; try{ current.el.currentTime=0; }catch(e){} }
+      setVoice(current, vol*Math.pow(strength,1.6)*1.4);
+      if(current.el.paused){ var p; try{ p=current.el.play(); }catch(e){} if(p && p.catch) p.catch(function(){}); }
     }
+    if(txtBtn.getAttribute("aria-expanded")==="true") showTranscript(on && inRange ? nr.s : null);
+
+    if(!on){ setAir('<span class="t">Radio spenta.</span> Premi «Accendi».'); return; }
+    if(warm<1){ setAir('<span class="t">Le valvole si scaldano…</span>'); return; }
+    if(!inRange){ setAir('<span class="t">Cerca una stazione…</span> Gira la manopola della sintonia finché l\'occhio magico si chiude.'); return; }
+    var s=nr.s, head='<span class="t">'+esc(s.c.data)+' · '+esc(s.c.titolo)+'</span>';
+    if(s.state==="loading"){ setAir(head+'<span class="sub">Caricamento dell\'audio…</span>'); return; }
+    if(s.state==="missing"){
+      setAir(head+'<span class="sub warn">Audio non ancora disponibile: tocca «Leggi il testo».</span>');
+      return;
+    }
+    if(s.ended){ setAir(head+'<span class="sub">Fine della trasmissione. Cambia stazione e torna qui per riascoltarla.</span>'); return; }
+    setAir(head+'<div class="bar"><i id="airBar"></i></div><span class="sub">'+esc(s.c.nota||"")+'</span>'+(tuned?'':'<span class="sub warn">Segnale debole: affina la sintonia.</span>'));
   }
   (function airLoop(){
     var b=document.getElementById("airBar");
-    if(b && airStation){ var k=Math.min(1,(performance.now()-airStart)/20000); b.style.width=(k*100)+"%"; }
-    airRaf=requestAnimationFrame(airLoop);
+    if(b && current && current.el && current.el.duration){ b.style.width=(Math.min(1,current.el.currentTime/current.el.duration)*100)+"%"; }
+    requestAnimationFrame(airLoop);
   })();
+
+  txtBtn.addEventListener("click",function(){
+    var openT = txtBtn.getAttribute("aria-expanded")!=="true";
+    txtBtn.setAttribute("aria-expanded", openT?"true":"false");
+    txtBtn.textContent = openT ? "Nascondi il testo" : "Leggi il testo";
+    transcript.classList.toggle("on", openT);
+    var nr=nearest(); showTranscript(on && nr.d<36 ? nr.s : null);
+  });
 
   powerBtn.addEventListener("click",function(){
     on=!on; audio();
@@ -491,9 +600,12 @@
     cabinet.classList.toggle("radio-on",on);
     clearInterval(warmT);
     if(on){
-      startRadioAudio(); click(true); warm=0;
+      unlockAll(); startRadioAudio(); click(true); warm=0;
       warmT=setInterval(function(){ warm=Math.min(1,warm+0.05); updateRadio(); if(warm>=1) clearInterval(warmT); },80);
-    } else { click(true); stopRadioAudio(); warm=0; }
+    } else {
+      click(true); stopRadioAudio(); warm=0;
+      STATIONS.forEach(function(s){ stopStation(s,true); }); current=null;
+    }
     updateRadio();
   });
 
@@ -537,6 +649,7 @@
     if(v!=="radio" && on){ powerBtn.click(); }
   }
   window.addEventListener("hashchange",route); route(); updateRadio();
+  if("serviceWorker" in navigator && location.protocol==="https:"){ try{ navigator.serviceWorker.register("sw.js"); }catch(e){} }
   document.getElementById("fs").addEventListener("click",function(){
     try{ var d=document.documentElement, p = d.requestFullscreen ? d.requestFullscreen() : (d.webkitRequestFullscreen ? d.webkitRequestFullscreen() : null); if(p && p.catch) p.catch(function(){}); }catch(e){}
   });
