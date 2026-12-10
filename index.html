@@ -117,7 +117,7 @@
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">Le donne della Costituente<small>Postazioni interattive · radio pronta per gli audio</small></div>
+  <div class="brand">Le donne della Costituente<small>Postazioni interattive</small></div>
   <nav class="seg" aria-label="Postazioni">
     <a href="#telefono" id="tab-telefono">Telefono</a>
     <a href="#radio" id="tab-radio">Radio</a>
@@ -624,7 +624,7 @@
 
     if(!on){ setAir('<span class="t">Radio spenta.</span> Premi «Accendi».'); return; }
     if(warm<1){ setAir('<span class="t">Le valvole si scaldano…</span>'); return; }
-    if(!inRange){ setAir('<span class="t">Cerca una stazione…</span> Gira la manopola della sintonia finché l\'occhio magico si chiude.'); return; }
+    if(!inRange){ setAir('<span class="t">Cerca una stazione…</span> Gira la manopola della sintonia.'); return; }
     var s=nr.s, head='<span class="t">'+esc(s.c.data)+' · '+esc(s.c.titolo)+'</span>';
     if(s.state==="loading"){ setAir(head+'<span class="sub">Caricamento dell\'audio…</span>'); return; }
     if(s.state==="missing"){

@@ -47,7 +47,7 @@ window.RADIO_STAZIONI = [
     breve: "mar 1946",
     titolo: "Il primo voto",
     file: "audio/radio/03-1946-03-10.mp3",
-    nota: "Notiziario ricostruito e letto dagli studenti a partire da un cinegiornale del 1946, ripreso in parte quasi alla lettera.",
+    nota: "Notiziario ricostruito e letto dagli studenti a partire dal cinegiornale «Elezioni amministrative: il voto delle donne» (Notiziario Nuova Luce, 1946), ripreso in parte quasi alla lettera.",
     testo: "Dai muri in rovina, i manifesti dei partiti chiamano il nome della libertà. Oggi è il primo giorno delle elezioni amministrative. In questi paesi, che furono devastati dalla guerra, c’è una calma animazione. Davanti ai seggi si attende e si discute nel rispetto delle opinioni di ognuno. Oggi, per la prima volta, le donne italiane si recano a votare.\n[Voce femminile] «Dalla vecchietta ottantenne alle più umili donne del popolo, fino alle monache: tutte sentiamo questo nuovo dovere, che ci fa partecipi integralmente della nostra rinata democrazia.»"
   },
   {
