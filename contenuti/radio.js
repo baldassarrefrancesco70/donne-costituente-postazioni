@@ -31,7 +31,7 @@ window.RADIO_STAZIONI = [
     breve: "1945",
     titolo: "Il voto alle donne",
     file: "audio/radio/01-1945-02-01.mp3",
-    nota: "Notiziario ricostruito dagli studenti. Lettura con voce sintetica.",
+    nota: "Notiziario ricostruito e letto dagli studenti.",
     testo: "Oggi, primo febbraio 1945, è stato emanato il decreto legislativo luogotenenziale che riconosce il diritto di voto alle donne italiane maggiorenni, a partire dai 21 anni. È l’alba di un cambiamento, un vento di libertà per le donne che, per la prima volta nella storia del nostro paese, potranno votare."
   },
   {
@@ -39,7 +39,7 @@ window.RADIO_STAZIONI = [
     breve: "gen 1946",
     titolo: "Le donne potranno essere elette",
     file: "audio/radio/02-1946-01-07.mp3",
-    nota: "Notiziario ricostruito dagli studenti. Lettura con voce sintetica.",
+    nota: "Notiziario ricostruito e letto dagli studenti.",
     testo: "È stato promulgato oggi, 7 gennaio 1946, il decreto legislativo che riconosce alle donne anche il diritto di candidarsi alle prossime elezioni comunali. Le donne potranno così impegnarsi in prima persona nell’amministrazione dei propri comuni, sedendo nei consigli comunali."
   },
   {
@@ -47,7 +47,7 @@ window.RADIO_STAZIONI = [
     breve: "mar 1946",
     titolo: "Il primo voto",
     file: "audio/radio/03-1946-03-10.mp3",
-    nota: "[DA DEFINIRE: notiziario ricostruito dagli studenti, oppure trascrizione di un cinegiornale: indicare testata, numero e data.] Lettura con voce sintetica.",
+    nota: "Notiziario ricostruito e letto dagli studenti a partire da un cinegiornale del 1946, ripreso in parte quasi alla lettera.",
     testo: "Dai muri in rovina, i manifesti dei partiti chiamano il nome della libertà. Oggi è il primo giorno delle elezioni amministrative. In questi paesi, che furono devastati dalla guerra, c’è una calma animazione. Davanti ai seggi si attende e si discute nel rispetto delle opinioni di ognuno. Oggi, per la prima volta, le donne italiane si recano a votare.\n[Voce femminile] «Dalla vecchietta ottantenne alle più umili donne del popolo, fino alle monache: tutte sentiamo questo nuovo dovere, che ci fa partecipi integralmente della nostra rinata democrazia.»"
   },
   {
@@ -55,7 +55,7 @@ window.RADIO_STAZIONI = [
     breve: "giu 1946",
     titolo: "Referendum e Costituente",
     file: "audio/radio/04-1946-06-02.mp3",
-    nota: "Notiziario ricostruito dagli studenti. Lettura con voce sintetica.",
+    nota: "Notiziario ricostruito e letto dagli studenti.",
     testo: "Oggi è uno di quei giorni che un domani leggeremo nei libri di storia: si apre un nuovo capitolo per l’Italia. Il Paese è chiamato a scegliere il suo destino. Restare sotto la corona dei Savoia o voltare pagina con la Repubblica. E insieme eleggere l’Assemblea Costituente, che scriverà le nuove regole dello Stato. Davanti ai seggi le file sono lunghe fin dal mattino. Per la prima volta votano tutti, uomini e donne: le italiane partecipano a un voto nazionale e decidono anche loro il futuro del Paese. Si vota oggi e domani mattina. Non ci resta che attendere i risultati."
   },
   {
@@ -63,7 +63,7 @@ window.RADIO_STAZIONI = [
     breve: "lug 1946",
     titolo: "La Commissione dei 75",
     file: "audio/radio/05-1946-07-20.mp3",
-    nota: "Notiziario ricostruito dagli studenti. Lettura con voce sintetica.",
+    nota: "Notiziario ricostruito e letto dagli studenti.",
     testo: "Oggi iniziano ufficialmente i lavori della Commissione per la Costituzione, incaricata di preparare il testo che sarà il fondamento della nuova Italia repubblicana. La Commissione è presieduta da Meuccio Ruini ed è composta da 75 deputati di tutti i partiti, da destra a sinistra. Dovranno collaborare tra difficili compromessi, uniti dalla volontà di lasciarsi alle spalle il passato buio del fascismo e della guerra. Tra i membri ci sono anche alcune donne: Maria Federici, Nilde Iotti, Lina Merlin e Teresa Noce. A tutti e a tutte, buon lavoro. Una nuova Italia comincia a prendere forma."
   },
   {
@@ -71,7 +71,7 @@ window.RADIO_STAZIONI = [
     breve: "1947",
     titolo: "Approvata la Costituzione",
     file: "audio/radio/06-1947-12-22.mp3",
-    nota: "Notiziario ricostruito dagli studenti. Lettura con voce sintetica.",
+    nota: "Notiziario ricostruito e letto dagli studenti.",
     testo: "Dopo un anno e mezzo di lavori, l’Assemblea Costituente ha approvato oggi la nuova Costituzione italiana, con 453 voti favorevoli e 62 contrari. Sarà promulgata nei prossimi giorni ed entrerà in vigore il 1° gennaio. Possiamo essere orgogliosi di questo documento e di chi lo ha scritto, faticosamente, per il bene del Paese. Per le donne italiane si chiude una fase decisiva: per la prima volta sono state tra gli autori della legge fondamentale dello Stato. Ora i principi di parità scritti nella Carta dovranno diventare realtà."
   }
 ];
