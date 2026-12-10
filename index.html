@@ -223,22 +223,40 @@
 </main>
 <div class="note" id="note">Telefono: prototipo con segnaposto.</div>
 <script src="contenuti/radio.js"></script>
+<script src="contenuti/telefono.js"></script>
 
 <script>
 (function(){
   "use strict";
-  /* ---------- contenuti segnaposto (pannelli selezionati) ---------- */
-  var PANNELLI = [
-    {n:"2",  nome:"Introduzione"},
-    {n:"7",  nome:"[Costituente]"},
-    {n:"9",  nome:"[Costituente]"},
-    {n:"14", nome:"[Costituente]"},
-    {n:"16", nome:"[Costituente]"},
-    {n:"17", nome:"[Costituente]"},
-    {n:"21", nome:"[Costituente]"},
-    {n:"22", nome:"[Costituente]"}
-  ];
-  var byNum = {}; PANNELLI.forEach(function(p){ byNum[p.n]=p; });
+  /* ---------- linee del telefono: si leggono da contenuti/telefono.js ---------- */
+  var PANNELLI = (window.TELEFONO_LINEE && window.TELEFONO_LINEE.length) ? window.TELEFONO_LINEE
+               : [{n:"—", nome:"File contenuti/telefono.js mancante", file:""}];
+  var byNum = {}; PANNELLI.forEach(function(p){ byNum[p.n]=p; p.state="loading"; });
+  var tel = new Audio(); tel.preload="auto";
+  var telUnlocked=false;
+  function silentWav(){   // 0,1 s di silenzio, per sbloccare l'audio senza far sentire nulla
+    var n=4410, buf=new ArrayBuffer(44+n*2), v=new DataView(buf);
+    function w(o,str){ for(var i=0;i<str.length;i++) v.setUint8(o+i,str.charCodeAt(i)); }
+    w(0,"RIFF"); v.setUint32(4,36+n*2,true); w(8,"WAVE"); w(12,"fmt "); v.setUint32(16,16,true);
+    v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,44100,true); v.setUint32(28,88200,true);
+    v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,"data"); v.setUint32(40,n*2,true);
+    return URL.createObjectURL(new Blob([buf],{type:"audio/wav"}));
+  }
+  function unlockTel(){   // iPad/Safari: sblocca la riproduzione al primo tocco
+    if(telUnlocked) return; telUnlocked=true;
+    var silent=silentWav();
+    try{
+      tel.src=silent; var pr=tel.play();
+      if(pr && pr.then) pr.then(function(){ if(tel.src===silent) tel.pause(); },function(){});
+    }catch(e){}
+  }
+  PANNELLI.forEach(function(p){
+    if(!p.file){ p.state="missing"; return; }
+    if(location.protocol==="file:"){ p.url=p.file; p.state="ready"; return; }
+    fetch(p.file,{cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.blob(); })
+      .then(function(b){ if(!b.size) throw new Error("vuoto"); p.url=URL.createObjectURL(b); p.state="ready"; if(window.__statusPostazioni) window.__statusPostazioni(); })
+      .catch(function(){ p.state="missing"; if(window.__statusPostazioni) window.__statusPostazioni(); });
+  });
 
   /* ---------- audio (Web Audio, nessun file) ---------- */
   var ac=null, master=null;
@@ -250,6 +268,7 @@
       }catch(e){ ac=null; }
     }
     if(ac && ac.state==="suspended"){ try{ ac.resume(); }catch(e){} }
+    unlockTel();
     return ac;
   }
   var noiseBuf=null;
@@ -376,7 +395,7 @@
     msg.textContent = text || "Infila il dito in un foro e ruota il disco fino al fermo metallico, poi lascia.";
     callBox.classList.remove("on");
   }
-  document.getElementById("clearBtn").addEventListener("click",function(){ clearTimeout(dialTimer); resetPhone(); });
+  document.getElementById("clearBtn").addEventListener("click",function(){ clearTimeout(dialTimer); try{ tel.pause(); tel.onended=null; }catch(e){} clearCall(); resetPhone(); });
 
   var callBox=document.getElementById("call"), callState=document.getElementById("callState"),
       callWho=document.getElementById("callWho"), callSub=document.getElementById("callSub"), callBar=document.getElementById("callBar");
@@ -398,17 +417,29 @@
     callWho.textContent="Pannello "+p.n; callSub.textContent=p.nome; callBar.style.width="0";
     if(audio()){ var t0=ac.currentTime+0.1; tone(425,t0,1.0,0.22); tone(425,t0+2.0,1.0,0.22); }
     callTimers.push(setTimeout(function(){
+      if(p.state!=="ready"){
+        callState.textContent="Linea in preparazione";
+        msg.textContent = p.state==="loading" ? "Sto ancora caricando questa linea: riprova tra qualche secondo." : "Questa linea non è ancora attiva. Prova un altro numero.";
+        if(audio()){ var t1=ac.currentTime+0.05; tone(425,t1,0.2,0.2); tone(425,t1+0.4,0.2,0.2); tone(425,t1+0.8,0.2,0.2); }
+        callTimers.push(setTimeout(function(){ resetPhone("Componi un altro numero."); },3500));
+        return;
+      }
       callState.textContent="In linea"; msg.textContent="Porta la cornetta all'orecchio.";
       if(audio()) click(true);
-      var start=performance.now(), DUR=15000;
-      (function prog(now){
-        var k=Math.min(1,(now-start)/DUR); callBar.style.width=(k*100)+"%";
-        if(k<1) progRaf=requestAnimationFrame(prog);
-        else { callState.textContent="Fine della lettura"; callTimers.push(setTimeout(function(){ resetPhone("Componi un altro numero."); },2500)); }
-      })(start);
+      tel.src=p.url; try{ tel.currentTime=0; }catch(e){}
+      var pr; try{ pr=tel.play(); }catch(e){}
+      if(pr && pr.catch) pr.catch(function(){ msg.textContent="Tocca il pulsante «Riaggancia» e richiama: il tablet ha bloccato l'audio."; });
+      (function prog(){
+        if(tel.duration){ callBar.style.width=(Math.min(1,tel.currentTime/tel.duration)*100)+"%"; }
+        if(!tel.ended && busy) progRaf=requestAnimationFrame(prog);
+      })();
+      tel.onended=function(){
+        callBar.style.width="100%"; callState.textContent="Fine della lettura";
+        callTimers.push(setTimeout(function(){ resetPhone("Componi un altro numero."); },2500));
+      };
     },3300));
   }
-  document.getElementById("hangBtn").addEventListener("click",function(){ clearCall(); if(audio()) click(true); resetPhone("Hai riagganciato. Componi un altro numero."); });
+  document.getElementById("hangBtn").addEventListener("click",function(){ try{ tel.pause(); tel.onended=null; }catch(e){} clearCall(); if(audio()) click(true); resetPhone("Hai riagganciato. Componi un altro numero."); });
 
   // tastiera di riserva
   var kp=document.getElementById("keypad"), kpBtn=document.getElementById("kpBtn");
@@ -474,7 +505,7 @@
   function status(){
     function cnt(a,st){ return a.filter(function(s){return s.state===st;}).length; }
     var l=cnt(ALL,"loading");
-    note.textContent="Radio: notiziari pronti "+cnt(BANDS[0].st,"ready")+" su "+BANDS[0].st.length+", interviste pronte "+cnt(BANDS[1].st,"ready")+" su "+BANDS[1].st.length+(l?" (caricamento…)":"")+" · Telefono: prototipo con segnaposto.";
+    note.textContent="Radio: notiziari pronti "+cnt(BANDS[0].st,"ready")+" su "+BANDS[0].st.length+", interviste pronte "+cnt(BANDS[1].st,"ready")+" su "+BANDS[1].st.length+(l?" (caricamento…)":"")+" · Telefono: linee pronte "+PANNELLI.filter(function(p){return p.state==="ready";}).length+" su "+PANNELLI.length+".";
   }
   ALL.forEach(function(s){
     if(!s.c.file){ s.state="missing"; return; }
@@ -488,7 +519,7 @@
       .then(function(b){ if(!b.size) throw new Error("vuoto"); setReady(s, URL.createObjectURL(b)); status(); updateRadio(); })
       .catch(function(){ s.state="missing"; status(); updateRadio(); });
   });
-  status();
+  status(); window.__statusPostazioni=status;
 
   /* --- catena audio: voce filtrata "da radio d'epoca" --- */
   function wire(s){
@@ -682,6 +713,7 @@
     document.getElementById("tab-telefono").setAttribute("aria-current", v==="telefono"?"page":"false");
     document.getElementById("tab-radio").setAttribute("aria-current", v==="radio"?"page":"false");
     if(v!=="radio" && on){ powerBtn.click(); }
+    if(v!=="telefono"){ try{ tel.pause(); tel.onended=null; }catch(e){} clearCall(); resetPhone(); }
   }
   window.addEventListener("hashchange",route); route(); updateRadio();
   if("serviceWorker" in navigator && location.protocol==="https:"){ try{ navigator.serviceWorker.register("sw.js"); }catch(e){} }

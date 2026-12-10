@@ -11,7 +11,11 @@ Pagina principale: https://baldassarrefrancesco70.github.io/donne-costituente-po
 
 ## Note
 
-Telefono: nomi e audio sono ancora segnaposto. I suoni partono dopo il primo tocco.
+Il telefono e la radio leggono i loro contenuti da `contenuti/telefono.js` e `contenuti/radio.js`. I suoni partono dopo il primo tocco.
+
+## Come aggiungere gli audio del telefono
+
+Le linee attive sono in `contenuti/telefono.js`: il numero da comporre è quello del pannello. Per attivare una linea si carica l'MP3 in `audio/telefono/` con il nome indicato (`tel-16-mattei.mp3`, …). Finché il file manca, la linea risponde «linea in preparazione».
 
 ## Come aggiungere gli audio della radio
 
