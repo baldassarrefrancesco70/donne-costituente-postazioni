@@ -24,6 +24,7 @@
    Ogni stazione è separata dalla successiva da una virgola.
    ===================================================================== */
 
+// ATTENZIONE: i testi qui sotto devono coincidere con le registrazioni degli studenti: se hanno letto parole diverse, correggere il testo.
 window.RADIO_STAZIONI = [
   {
     data: "1° febbraio 1945",
@@ -55,7 +56,7 @@ window.RADIO_STAZIONI = [
     titolo: "Referendum e Costituente",
     file: "audio/radio/04-1946-06-02.mp3",
     nota: "Notiziario ricostruito dagli studenti. Lettura con voce sintetica.",
-    testo: ""
+    testo: "Oggi è uno di quei giorni che un domani leggeremo nei libri di storia: si apre un nuovo capitolo per l’Italia. Il Paese è chiamato a scegliere il suo destino. Restare sotto la corona dei Savoia o voltare pagina con la Repubblica. E insieme eleggere l’Assemblea Costituente, che scriverà le nuove regole dello Stato. Davanti ai seggi le file sono lunghe fin dal mattino. Per la prima volta votano tutti, uomini e donne: le italiane partecipano a un voto nazionale e decidono anche loro il futuro del Paese. Si vota oggi e domani mattina. Non ci resta che attendere i risultati."
   },
   {
     data: "20 luglio 1946",
@@ -63,7 +64,7 @@ window.RADIO_STAZIONI = [
     titolo: "La Commissione dei 75",
     file: "audio/radio/05-1946-07-20.mp3",
     nota: "Notiziario ricostruito dagli studenti. Lettura con voce sintetica.",
-    testo: ""
+    testo: "Oggi iniziano ufficialmente i lavori della Commissione per la Costituzione, incaricata di preparare il testo che sarà il fondamento della nuova Italia repubblicana. La Commissione è presieduta da Meuccio Ruini ed è composta da 75 deputati di tutti i partiti, da destra a sinistra. Dovranno collaborare tra difficili compromessi, uniti dalla volontà di lasciarsi alle spalle il passato buio del fascismo e della guerra. Tra i membri ci sono anche alcune donne: Maria Federici, Nilde Iotti, Lina Merlin e Teresa Noce. A tutti e a tutte, buon lavoro. Una nuova Italia comincia a prendere forma."
   },
   {
     data: "22 dicembre 1947",
@@ -71,7 +72,7 @@ window.RADIO_STAZIONI = [
     titolo: "Approvata la Costituzione",
     file: "audio/radio/06-1947-12-22.mp3",
     nota: "Notiziario ricostruito dagli studenti. Lettura con voce sintetica.",
-    testo: ""
+    testo: "Dopo un anno e mezzo di lavori, l’Assemblea Costituente ha approvato oggi la nuova Costituzione italiana, con 453 voti favorevoli e 62 contrari. Sarà promulgata nei prossimi giorni ed entrerà in vigore il 1° gennaio. Possiamo essere orgogliosi di questo documento e di chi lo ha scritto, faticosamente, per il bene del Paese. Per le donne italiane si chiude una fase decisiva: per la prima volta sono state tra gli autori della legge fondamentale dello Stato. Ora i principi di parità scritti nella Carta dovranno diventare realtà."
   }
 ];
 
