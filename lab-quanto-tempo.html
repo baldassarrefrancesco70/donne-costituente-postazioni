@@ -17,29 +17,38 @@
   .ada{display:flex;gap:12px;align-items:flex-start;margin:18px 0 12px}
   .ada img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--olive);flex-shrink:0}
   .ada .fum{background:#fff;border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:10px 14px;font-size:16px}
-  .legge{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px}
-  .legge .tit{font-size:17px;font-weight:700}
-  .legge .cosa{font-size:15px;color:#4A433B;margin:2px 0 8px}
-  .dec{display:flex;flex-wrap:wrap;gap:6px}
-  .dec button{font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border:1px solid #C8BBA0;background:#fff;color:var(--ink);border-radius:999px;padding:8px 12px;min-height:42px;cursor:pointer}
-  .dec button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .dec button:focus-visible,.pri:focus-visible,textarea:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
-  .esito{font:15px system-ui,-apple-system,sans-serif;margin-top:8px;border-radius:8px;padding:6px 10px}
-  .esito.ok{background:#E3F0DF;color:var(--ok)}
-  .esito.ko{background:#F5E1DE;color:var(--ko)}
-  .pri{font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-radius:999px;padding:11px 18px;min-height:46px;cursor:pointer;background:var(--olive);border:1px solid var(--olive);color:#fff}
-  .pri[disabled]{opacity:.45;cursor:default}
-  .avanti{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;flex-wrap:wrap;align-items:center}
-  .conta{font:14px system-ui,-apple-system,sans-serif;color:var(--muted)}
+  .orologio{position:sticky;top:0;z-index:2;background:var(--paper);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+  .orologio .riga{display:flex;justify-content:space-between;align-items:baseline;font:13px system-ui,-apple-system,sans-serif;color:var(--muted)}
+  .orologio b{font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .pista{position:relative;height:10px;background:#E6DBC5;border-radius:99px;margin-top:6px}
+  .pista i{position:absolute;left:0;top:0;bottom:0;background:var(--olive);border-radius:99px;transition:width .6s}
+  .pista .tick{position:absolute;top:-3px;width:3px;height:16px;background:var(--rust);border-radius:2px}
+  .scena{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0}
+  .anno{font:800 34px system-ui,-apple-system,sans-serif;color:var(--olive-dk);line-height:1}
+  .chi{font:600 14px system-ui,-apple-system,sans-serif;color:var(--muted);margin:2px 0 10px}
+  .sit{font-size:17px;margin:0 0 10px}
+  .dom{font-size:18px;font-weight:700;margin:0 0 12px}
+  .scelte{display:flex;gap:10px;flex-wrap:wrap}
+  button{font:600 16px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-radius:999px;padding:12px 22px;min-height:48px;cursor:pointer;border:1px solid #C8BBA0;background:#fff;color:var(--ink)}
+  button.pri{background:var(--olive);border-color:var(--olive);color:#fff}
+  button:focus-visible,textarea:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+  button[disabled]{opacity:.5;cursor:default}
+  .rivela{margin-top:14px;border-radius:12px;padding:12px 14px;font-size:16px}
+  .rivela.ok{background:#E3F0DF}
+  .rivela.ko{background:#F5E1DE}
+  .rivela .verd{font:700 15px system-ui,-apple-system,sans-serif;margin-bottom:4px}
+  .rivela.ok .verd{color:var(--ok)} .rivela.ko .verd{color:var(--ko)}
+  .legge{margin-top:8px;font:14px system-ui,-apple-system,sans-serif;background:#fff;border-radius:8px;padding:8px 10px;border-left:4px solid var(--rust)}
+  .avanti{display:flex;justify-content:flex-end;margin-top:12px}
   .nascosto{display:none!important}
-  /* linea del tempo */
-  .linea{position:relative;margin:18px 0 8px;padding-left:64px}
-  .linea:before{content:"";position:absolute;left:46px;top:6px;bottom:6px;width:3px;background:var(--olive);border-radius:3px}
-  .tappa{position:relative;margin:0 0 12px}
-  .tappa .a{position:absolute;left:-68px;top:0;width:38px;text-align:right;font:700 15px system-ui,-apple-system,sans-serif;color:var(--olive-dk)}
-  .tappa:before{content:"";position:absolute;left:-23px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--card);border:3px solid var(--olive)}
-  .tappa.zero:before{background:var(--rust);border-color:var(--rust)}
-  .tappa .dopo{font:13px system-ui,-apple-system,sans-serif;color:var(--rust);font-weight:700}
+  .linea{position:relative;margin:18px 0 8px;padding-left:70px}
+  .linea:before{content:"";position:absolute;left:52px;top:6px;bottom:6px;width:3px;background:var(--olive);border-radius:3px}
+  .tappa{position:relative;margin:0 0 12px;font-size:15px}
+  .tappa .a{position:absolute;left:-72px;top:0;width:40px;text-align:right;font:700 15px system-ui,-apple-system,sans-serif;color:var(--olive-dk)}
+  .tappa:before{content:"";position:absolute;left:-24px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--card);border:3px solid var(--olive)}
+  .tappa.legge-t:before{background:var(--rust);border-color:var(--rust)}
+  .tappa.legge-t{color:var(--rust)}
+  .punti{font:700 18px system-ui,-apple-system,sans-serif}
   textarea{width:100%;min-height:90px;font:16px Georgia,serif;border:1px solid #C8BBA0;border-radius:10px;padding:10px;background:#fff}
   .fonte{font:13px system-ui,-apple-system,sans-serif;color:var(--muted);margin-top:4px}
   .piede{font:14px system-ui,-apple-system,sans-serif;color:var(--muted);border-top:2px solid var(--line);margin-top:30px;padding-top:12px}
@@ -51,24 +60,31 @@
 <header>
   <div class="kicker">Le donne della Costituente · laboratorio da fare da soli · 10 minuti</div>
   <h1>Quanto ci è voluto?</h1>
-  <p class="lead">Quanto tempo separa un principio scritto nella Costituzione dalla legge che lo mette in pratica?</p>
+  <p class="lead">Otto momenti nella vita di Ada e della sua famiglia, dal 1948 al 2002. La Costituzione dice che uomini e donne sono uguali. Ma la legge, in quell'anno, lo permetteva già?</p>
 </header>
 
-<section id="gioco">
-  <div class="ada"><img src="img/ada-volto.jpg" alt="Ada"><div class="fum">Il primo gennaio 1948 la Costituzione dice che i cittadini sono uguali <b>«senza distinzione di sesso»</b>. Ecco otto leggi che hanno trasformato quella frase in diritti concreti. Per ciascuna, scegli <b>in che decennio</b> secondo te è stata approvata.</div></div>
-  <div id="leggi"></div>
-  <div class="avanti"><span class="conta" id="conta"></span><button class="pri" type="button" id="verifica" disabled>Scopri le date</button></div>
-</section>
+<div id="intro">
+  <div class="ada"><img src="img/ada-volto.jpg" alt="Ada"><div class="fum">Il primo gennaio 1948 la Costituzione entra in vigore: tutti i cittadini sono uguali <b>«senza distinzione di sesso»</b>. Io ho ventiquattro anni e penso: ecco, è fatta. Adesso seguitemi negli anni successivi, insieme a mia sorella Lucia, a mia figlia Marta e a mia nipote Giulia. Ogni volta vi chiederò: <b>in quell'anno, la legge era già cambiata?</b> Ricordate che siamo personaggi inventati; le leggi, invece, sono vere.</div></div>
+  <div class="avanti"><button class="pri" type="button" id="via">Cominciamo →</button></div>
+</div>
 
-<section id="risultato" class="nascosto">
+<div id="gioco" class="nascosto">
+  <div class="orologio" aria-hidden="true">
+    <div class="riga"><span>Anno <b id="annoNow">1948</b></span><span>Ada ha <b id="eta">24</b> anni</span><span>Scena <b id="nScena">1</b>/8</span></div>
+    <div class="pista" id="pista"><i id="fill"></i></div>
+  </div>
+  <div id="scena" class="scena" aria-live="polite"></div>
+</div>
+
+<div id="fine" class="nascosto">
   <div class="ada"><img src="img/ada-volto.jpg" alt="Ada"><div class="fum" id="commento"></div></div>
   <div class="linea" id="linea"></div>
-  <div class="fonte">Fonte delle date: Senato della Repubblica, <i>Senza distinzione di sesso</i>, 2023.</div>
+  <div class="fonte">Le leggi e le date sono vere (fonte: Senato della Repubblica, <i>Senza distinzione di sesso</i>, 2023). Ada, Lucia, Marta e Giulia sono personaggi inventati.</div>
   <div class="ada"><img src="img/ada-volto.jpg" alt="Ada"><div class="fum">L'ultima domanda è la più difficile: <b>perché un principio scritto nel 1948 ha avuto bisogno di trent'anni, e anche di più, per diventare legge?</b></div></div>
   <textarea id="perche" aria-label="La tua risposta"></textarea>
   <div class="fonte">La risposta resta solo su questo dispositivo.</div>
-  <div class="avanti"><button class="pri" type="button" id="ricomincia">Ricomincia</button></div>
-</section>
+  <div class="avanti"><button type="button" id="ricomincia">Ricomincia</button></div>
+</div>
 
 <div class="piede">
   Ada è un personaggio inventato dagli studenti del Liceo «G.B. Vico» di Chieti.<br>
@@ -78,62 +94,102 @@
 
 <script>
 (function(){
-  var DEC = [["1950","anni '50"],["1960","anni '60"],["1970","anni '70"],["1980","anni '80"],["1990","anni '90"],["2000","2000 e oltre"]];
-  // ordine di presentazione mescolato; anno vero = campo a
-  var LEGGI = [
-    {a:1975, t:"Riforma del diritto di famiglia", c:"Marito e moglie hanno gli stessi diritti e doveri; sparisce il «capofamiglia»."},
-    {a:1958, t:"Legge Merlin", c:"Chiude le case di tolleranza: lo Stato smette di regolare la prostituzione."},
-    {a:2003, t:"Modifica dell'articolo 51 della Costituzione", c:"La Repubblica promuove con appositi provvedimenti le pari opportunità tra donne e uomini."},
-    {a:1950, t:"Tutela delle lavoratrici madri", c:"Vietato licenziare una lavoratrice durante la gravidanza; congedo di maternità."},
-    {a:1981, t:"Abrogazione del delitto d'onore", c:"Cancellati le pene ridotte per chi uccide «per causa d'onore» e il matrimonio riparatore."},
-    {a:1963, t:"Le donne in tutti gli uffici pubblici", c:"Le donne possono entrare in ogni carriera pubblica, anche in magistratura."},
-    {a:1977, t:"Parità di trattamento nel lavoro", c:"Vietata ogni discriminazione tra uomini e donne nell'accesso al lavoro e nella retribuzione."},
-    {a:1956, t:"Donne giudici popolari", c:"Le donne possono far parte delle giurie delle Corti d'assise e dei tribunali per i minorenni."}
+  var NASCITA = 1924, DA = 1948, A = 2003;
+  var SCENE = [
+    {anno:1951, fine:"Ada è incinta: il direttore non può licenziarla.", chi:"Ada, 27 anni, centralinista",
+     sit:"Ada aspetta un bambino. Il direttore della centrale le dice che una madre è meglio che resti a casa, e vuole licenziarla.",
+     dom:"Può licenziarla perché è incinta?", r:"no",
+     spiega:"No. Da pochi mesi una legge vieta di licenziare una lavoratrice dall'inizio della gravidanza fino al primo compleanno del bambino. Ada si tiene il posto. Nasce Marta.",
+     legge:[1950,"Legge 860: tutela fisica ed economica delle lavoratrici madri"]},
+    {anno:1955, fine:"Ada non può fare la giudice popolare.", chi:"Ada, 31 anni",
+     sit:"In Corte d'assise si apre un processo importante. Servono cittadini estratti a sorte come giudici popolari. Ada vorrebbe farne parte.",
+     dom:"Può fare la giudice popolare?", r:"no",
+     spiega:"No. Le giurie popolari sono ancora solo maschili. Le donne vi entreranno l'anno dopo.",
+     legge:[1956,"Legge 1441: le donne nelle Corti d'assise e nei tribunali per i minorenni"]},
+    {anno:1957, fine:"Lo Stato regola ancora le case chiuse.", chi:"Ada, 33 anni, legge il giornale",
+     sit:"In Senato si discute da quasi dieci anni la proposta di Lina Merlin contro le «case chiuse», autorizzate e controllate dallo Stato.",
+     dom:"Nel 1957 lo Stato regola ancora la prostituzione nelle case di tolleranza?", r:"si",
+     spiega:"Sì. La legge Merlin verrà approvata l'anno dopo, e le case chiuderanno il 20 settembre 1958.",
+     legge:[1958,"Legge 75, la «legge Merlin»: chiusura delle case di tolleranza"]},
+    {anno:1962, fine:"Lucia, laureata in giurisprudenza, non può diventare magistrata.", chi:"Lucia, sorella minore di Ada, 24 anni",
+     sit:"Lucia si è appena laureata in giurisprudenza con il massimo dei voti. Il suo sogno è diventare magistrata.",
+     dom:"Può partecipare al concorso in magistratura?", r:"no",
+     spiega:"No. Nel 1960 la Corte costituzionale ha dichiarato illegittima la norma del 1919 che escludeva le donne, ma la legge che apre davvero la magistratura alle donne arriva solo l'anno dopo. Lucia dovrà aspettare.",
+     legge:[1963,"Legge 66: le donne in tutti gli uffici pubblici, magistratura compresa"]},
+    {anno:1970, fine:"Ada è obbligata a seguire il marito a Milano.", chi:"Ada, 46 anni, sposata",
+     sit:"Il marito di Ada trova lavoro a Milano e decide che la famiglia si trasferisce. Ada non vuole lasciare Chieti, il suo lavoro, sua madre anziana.",
+     dom:"Per legge, Ada è obbligata a seguirlo?", r:"si",
+     spiega:"Sì. Per il codice civile il marito è il «capo della famiglia» e la moglie deve seguirlo dove lui decide di fissare la residenza. Cambierà tutto solo cinque anni dopo.",
+     legge:[1975,"Legge 151: riforma del diritto di famiglia, parità tra i coniugi"]},
+    {anno:1976, fine:"Marta legge un annuncio «solo uomini»: è legale.", chi:"Marta, figlia di Ada, 24 anni",
+     sit:"Marta risponde a un annuncio di lavoro come impiegata. L'annuncio dice: «Cercasi impiegato, solo uomini».",
+     dom:"È legale scrivere «solo uomini» in un annuncio di lavoro?", r:"si",
+     spiega:"Sì, ancora per un anno. Poi una legge vieterà ogni discriminazione tra uomini e donne nell'accesso al lavoro.",
+     legge:[1977,"Legge 903: parità di trattamento tra uomini e donne nel lavoro"]},
+    {anno:1980, fine:"Il «delitto d'onore» ha ancora una pena ridotta.", chi:"Ada, 56 anni, segue un processo alla radio",
+     sit:"Un uomo ha ucciso la moglie. Il suo avvocato sostiene che lo ha fatto «per causa d'onore».",
+     dom:"La legge gli concede una pena molto ridotta per questo motivo?", r:"si",
+     spiega:"Sì. Per il codice penale, chi uccide la moglie, la figlia o la sorella «per causa d'onore» rischia da tre a sette anni, molto meno che per un omicidio. Questa norma, insieme al «matrimonio riparatore», sarà cancellata l'anno dopo.",
+     legge:[1981,"Legge 442: abrogazione del delitto d'onore e del matrimonio riparatore"]},
+    {anno:2002, fine:"L'articolo 51 non parla ancora di pari opportunità.", chi:"Giulia, nipote di Ada, 25 anni",
+     sit:"Giulia si candida al consiglio comunale. Ada, che ha 78 anni, le legge l'articolo 51 della Costituzione.",
+     dom:"L'articolo 51 dice già che la Repubblica promuove le pari opportunità tra donne e uomini?", r:"no",
+     spiega:"No. Dice che uomini e donne possono accedere alle cariche elettive «in condizioni di eguaglianza», ma la frase sulle pari opportunità verrà aggiunta solo l'anno dopo, con una modifica della Costituzione.",
+     legge:[2003,"Legge costituzionale 1: l'articolo 51 impegna la Repubblica a promuovere le pari opportunità"]}
   ];
-  var scelte = {};
-  var box = document.getElementById("leggi");
-  function decennio(a){ return a >= 2000 ? "2000" : String(Math.floor(a/10)*10); }
 
-  LEGGI.forEach(function(l,i){
-    var el = document.createElement("div"); el.className = "legge";
-    el.innerHTML = '<div class="tit">'+l.t+'</div><div class="cosa">'+l.c+'</div><div class="dec" role="group" aria-label="Decennio per: '+l.t+'">'+
-      DEC.map(function(d){ return '<button type="button" aria-pressed="false" data-i="'+i+'" data-d="'+d[0]+'">'+d[1]+'</button>'; }).join("")+'</div><div class="es"></div>';
-    box.appendChild(el); l.el = el;
-  });
-  box.addEventListener("click", function(e){
-    var b = e.target.closest("button[data-d]"); if (!b || b.disabled) return;
-    var i = +b.dataset.i; scelte[i] = b.dataset.d;
-    LEGGI[i].el.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); });
-    var n = Object.keys(scelte).length;
-    document.getElementById("conta").textContent = n + " su " + LEGGI.length;
-    document.getElementById("verifica").disabled = n < LEGGI.length;
-  });
+  var i = 0, giuste = 0;
+  var $ = function(id){ return document.getElementById(id); };
+  function pct(anno){ return 100 * (anno - DA) / (A - DA); }
 
-  document.getElementById("verifica").addEventListener("click", function(){
-    var giuste = 0, anticipo = 0;
-    LEGGI.forEach(function(l,i){
-      var ok = scelte[i] === decennio(l.a);
-      if (ok) giuste++; else if (+scelte[i] < +decennio(l.a)) anticipo++;
-      l.el.querySelectorAll("button").forEach(function(x){ x.disabled = true; });
-      l.el.querySelector(".es").innerHTML = '<div class="esito '+(ok?'ok':'ko')+'">'+(ok?'Giusto: ':'Era il ')+l.a+' — '+(l.a-1948)+' anni dopo la Costituzione.</div>';
+  $("via").addEventListener("click", function(){ $("intro").classList.add("nascosto"); $("gioco").classList.remove("nascosto"); mostra(); });
+
+  function mostra(){
+    var s = SCENE[i];
+    $("annoNow").textContent = s.anno; $("eta").textContent = s.anno - NASCITA; $("nScena").textContent = i + 1;
+    $("fill").style.width = pct(s.anno) + "%";
+    $("scena").innerHTML =
+      '<div class="anno">'+s.anno+'</div><div class="chi">'+s.chi+'</div>'+
+      '<p class="sit">'+s.sit+'</p><p class="dom">'+s.dom+'</p>'+
+      '<div class="scelte"><button type="button" data-r="si">Sì</button><button type="button" data-r="no">No</button></div>'+
+      '<div id="riv"></div>';
+    $("scena").querySelectorAll("[data-r]").forEach(function(b){ b.addEventListener("click", function(){ rispondi(b.dataset.r); }); });
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  function rispondi(r){
+    var s = SCENE[i], ok = (r === s.r);
+    if (ok) giuste++;
+    $("scena").querySelectorAll("[data-r]").forEach(function(b){ b.disabled = true; });
+    var t = document.createElement("span"); t.className = "tick"; t.style.left = "calc(" + pct(s.legge[0]) + "% - 1px)"; $("pista").appendChild(t);
+    $("riv").innerHTML = '<div class="rivela '+(ok?'ok':'ko')+'"><div class="verd">'+(ok?'Esatto.':'Non è così.')+'</div>'+s.spiega+
+      '<div class="legge"><b>'+s.legge[0]+'</b> · '+s.legge[1]+' — <b>'+(s.legge[0]-DA)+' anni</b> dopo la Costituzione.</div></div>'+
+      '<div class="avanti"><button class="pri" type="button" id="prox">'+(i < SCENE.length-1 ? 'Andiamo avanti nel tempo →' : 'Vedi la vita di Ada →')+'</button></div>';
+    $("prox").addEventListener("click", function(){ i++; if (i < SCENE.length) mostra(); else finale(); });
+    $("prox").focus({preventScroll:true});
+  }
+
+  function finale(){
+    $("gioco").classList.add("nascosto"); $("fine").classList.remove("nascosto");
+    var media = Math.round(SCENE.reduce(function(a,s){ return a + s.legge[0] - DA; }, 0) / SCENE.length);
+    $("commento").innerHTML = 'Hai risposto bene <span class="punti">'+giuste+(giuste===1?' volta':' volte')+' su 8</span>. '+
+      (giuste >= 7 ? 'Conosci bene questa storia. ' : giuste <= 4 ? 'Quasi tutti pensano che, una volta scritto un principio nella Costituzione, le leggi arrivino presto. Non è andata così. ' : '')+
+      'In media, per queste otto leggi, sono serviti <b>'+media+' anni</b> dal 1948. Quando la Costituzione è entrata in vigore avevo ventiquattro anni; l\'ultima di queste leggi è arrivata quando ne avevo settantanove.';
+    var righe = [];
+    SCENE.forEach(function(s){
+      righe.push({a:s.anno, h:s.fine, l:false});
+      righe.push({a:s.legge[0], h:s.legge[1], l:true});
     });
-    var c = "Hai indovinato " + giuste + (giuste===1?" decennio":" decenni") + " su 8. ";
-    if (anticipo >= 3) c += "Hai spesso pensato a date più vicine al 1948 di quelle vere: capita a quasi tutti. Ci si aspetta che, una volta scritto un principio, le leggi arrivino presto. ";
-    c += "Ecco la linea del tempo: in media sono passati " + Math.round(LEGGI.reduce(function(s,l){ return s + l.a - 1948; },0)/LEGGI.length) + " anni.";
-    document.getElementById("commento").textContent = c;
-    var ord = LEGGI.slice().sort(function(a,b){ return a.a - b.a; });
-    document.getElementById("linea").innerHTML =
-      '<div class="tappa zero"><span class="a">1948</span><b>La Costituzione</b>: uguaglianza «senza distinzione di sesso».</div>' +
-      ord.map(function(l){ return '<div class="tappa"><span class="a">'+l.a+'</span><b>'+l.t+'</b>. '+l.c+' <span class="dopo">+'+(l.a-1948)+' anni</span></div>'; }).join("");
-    document.getElementById("verifica").parentNode.classList.add("nascosto");
-    document.getElementById("risultato").classList.remove("nascosto");
-    document.getElementById("risultato").scrollIntoView({behavior:"smooth"});
-  });
+    righe.sort(function(x,y){ return x.a - y.a || (x.l?-1:1); });
+    $("linea").innerHTML = '<div class="tappa legge-t"><span class="a">1948</span><b>La Costituzione</b>: uguaglianza «senza distinzione di sesso».</div>' +
+      righe.map(function(x){ return '<div class="tappa'+(x.l?' legge-t':'')+'"><span class="a">'+x.a+'</span>'+x.h+'</div>'; }).join("");
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
 
-  var t = document.getElementById("perche");
+  var t = $("perche");
   try { t.value = localStorage.getItem("lab2-perche") || ""; } catch(e){}
   t.addEventListener("input", function(){ try { localStorage.setItem("lab2-perche", t.value); } catch(e){} });
-  document.getElementById("ricomincia").addEventListener("click", function(){ try { localStorage.removeItem("lab2-perche"); } catch(e){} location.reload(); });
+  $("ricomincia").addEventListener("click", function(){ try { localStorage.removeItem("lab2-perche"); } catch(e){} location.reload(); });
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function(){});
 })();
 </script>
