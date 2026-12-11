@@ -20,7 +20,7 @@ for stem, (titolo, sotto, gruppo) in meta.items():
     for r in righe:
         r = r.strip()
         if not r or r.startswith("#") or r.startswith("@"): continue
-        r = re.sub(r"^Ada:\s*", "", r)
+        r = re.sub(r"^Ah?da:\s*", "", r).replace("Ahda", "Ada")
         par.append(r)
     tracce.append({"id": stem[:6], "file": f"audio/ada/{stem}.mp3", "titolo": titolo, "sotto": sotto, "gruppo": gruppo, "testo": par})
 out.write_text("/* Generato da genera_ada_js.py a partire dai copioni di Ada: non modificare a mano. */\nwindow.ADA_TRACCE = " + json.dumps(tracce, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
