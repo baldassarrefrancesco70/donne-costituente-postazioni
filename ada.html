@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ada racconta — Le donne della Costituente</title>
+<style>
+  :root{
+    --ink:#2A2520; --muted:#6B6257; --paper:#F4ECDC; --card:#FFFDF8; --line:#E2D6BF;
+    --olive:#5E6B3A; --olive-dk:#46512A; --rust:#9A4A2C;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55;-webkit-text-size-adjust:100%}
+  .wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+  header{display:flex;gap:16px;align-items:center;padding:8px 0 18px;border-bottom:2px solid var(--line)}
+  header img{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid var(--olive);flex-shrink:0;background:#fff}
+  .kicker{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  h1{font-size:clamp(28px,7vw,40px);line-height:1.05;margin:4px 0 0}
+  .avviso{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--rust);border-radius:10px;padding:10px 14px;margin:16px 0 8px;color:#4A433B}
+  h2{font-size:21px;margin:28px 0 10px;color:var(--olive-dk)}
+  .traccia{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 12px;scroll-margin-top:12px;transition:box-shadow .3s,border-color .3s}
+  .traccia.qui{border-color:var(--olive);box-shadow:0 0 0 4px rgba(94,107,58,.25)}
+  .traccia h3{font-size:19px;margin:0}
+  .sotto{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;color:var(--muted);margin:2px 0 10px}
+  .riga{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .play{font:700 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--olive);color:#fff;border:none;border-radius:999px;padding:11px 18px;min-height:46px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+  .play:hover{background:var(--olive-dk)}
+  .play:focus-visible,summary:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+  .play[disabled]{background:#B9B2A4;cursor:default}
+  .tempo{font:13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--muted);font-variant-numeric:tabular-nums}
+  .barra{flex:1 1 160px;height:8px;background:#EAE0CC;border-radius:99px;overflow:hidden;cursor:pointer;min-width:120px}
+  .barra i{display:block;height:100%;width:0;background:var(--olive)}
+  details{margin-top:10px}
+  summary{font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--olive-dk);cursor:pointer;padding:6px 0}
+  details p{margin:0 0 10px;font-size:16px}
+  .fine{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;color:var(--muted);border-top:2px solid var(--line);margin-top:30px;padding-top:14px}
+  .fine a{color:var(--rust)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="img/ada-volto.jpg" alt="Ritratto disegnato di Ada, ragazza dai capelli scuri mossi">
+    <div>
+      <div class="kicker">Le donne della Costituente · mostra aumentata</div>
+      <h1>Ada racconta</h1>
+    </div>
+  </header>
+
+  <p class="avviso"><b>Ada è un personaggio inventato</b> dalle studentesse e dagli studenti del Liceo «G.B. Vico» di Chieti, e la sua è una <b>voce sintetica</b>. I fatti che racconta sono veri; la sua storia personale è di fantasia. Sotto ogni audio c'è il testo completo.</p>
+
+  <div id="elenco"></div>
+
+  <div class="fine">
+    Nella mostra trovi anche <a href="index.html#telefono">il telefono</a>, con le parole autentiche delle costituenti, e <a href="index.html#radio">la radio</a>, con notiziari e interviste ricostruiti dagli studenti.
+  </div>
+</div>
+
+<script src="contenuti/ada.js"></script>
+<script>
+(function(){
+  var GRUPPI = {"0":"Benvenuti","1":"Dal 1943 al 1946","2":"Il voto","3":"Le sei costituenti","4":"Promesse, riserve, conquiste"};
+  var tracce = window.ADA_TRACCE || [];
+  var elenco = document.getElementById("elenco");
+  var audio = new Audio(); audio.preload = "none";
+  var attiva = null;
+
+  function mmss(s){ if(!isFinite(s)) return "–:–"; s=Math.round(s); return Math.floor(s/60)+":"+("0"+s%60).slice(-2); }
+  function esc(t){ var d=document.createElement("div"); d.textContent=t; return d.innerHTML; }
+
+  var ultimo = null;
+  tracce.forEach(function(t){
+    if (t.gruppo !== ultimo){
+      var h = document.createElement("h2"); h.textContent = GRUPPI[t.gruppo] || "";
+      elenco.appendChild(h);
+      ultimo = t.gruppo;
+    }
+    var el = document.createElement("section");
+    el.className = "traccia"; el.id = t.id;
+    el.innerHTML =
+      '<h3>'+esc(t.titolo)+'</h3><div class="sotto">'+esc(t.sotto)+'</div>'+
+      '<div class="riga"><button class="play" type="button" aria-label="Ascolta: '+esc(t.titolo)+'">▶ Ascolta</button>'+
+      '<div class="barra" aria-hidden="true"><i></i></div><span class="tempo">–:–</span></div>'+
+      '<details><summary>Leggi il testo</summary>'+t.testo.map(function(p){return "<p>"+esc(p)+"</p>";}).join("")+'</details>';
+    elenco.appendChild(el);
+    t.el = el; t.btn = el.querySelector(".play"); t.bar = el.querySelector(".barra i"); t.time = el.querySelector(".tempo");
+    t.btn.addEventListener("click", function(){ suona(t); });
+    el.querySelector(".barra").addEventListener("click", function(ev){
+      if (attiva !== t || !isFinite(audio.duration)) return;
+      var r = this.getBoundingClientRect(); audio.currentTime = audio.duration * (ev.clientX - r.left) / r.width;
+    });
+    // l'audio c'è già? (le tracce non ancora registrate mostrano "in preparazione")
+    fetch(t.file, {method:"HEAD"}).then(function(r){ if(!r.ok) throw 0; }).catch(function(){
+      t.btn.disabled = true; t.btn.textContent = "Audio in preparazione"; t.time.textContent = "";
+    });
+  });
+
+  function aggiorna(){
+    tracce.forEach(function(t){
+      var on = (t === attiva && !audio.paused);
+      if (!t.btn.disabled) t.btn.textContent = on ? "❚❚ Pausa" : "▶ Ascolta";
+    });
+  }
+  function suona(t){
+    if (attiva === t){ if (audio.paused) audio.play(); else audio.pause(); return; }
+    if (attiva){ attiva.bar.style.width = "0"; }
+    attiva = t; audio.src = t.file; audio.play().catch(function(){});
+    segna(t, false);
+  }
+  audio.addEventListener("play", aggiorna);
+  audio.addEventListener("pause", aggiorna);
+  audio.addEventListener("ended", function(){ aggiorna(); });
+  audio.addEventListener("timeupdate", function(){
+    if (!attiva) return;
+    var d = audio.duration;
+    attiva.bar.style.width = (isFinite(d) && d>0 ? 100*audio.currentTime/d : 0) + "%";
+    attiva.time.textContent = mmss(audio.currentTime) + " / " + mmss(d);
+  });
+
+  function segna(t, scorri){
+    tracce.forEach(function(x){ x.el.classList.toggle("qui", x === t); });
+    if (scorri) t.el.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  // arrivo da un QR code: ada.html#ada-03 evidenzia e porta alla traccia giusta
+  function daHash(){
+    var id = decodeURIComponent(location.hash.slice(1));
+    var t = tracce.filter(function(x){ return x.id === id; })[0];
+    if (t){ segna(t, true); setTimeout(function(){ t.btn.focus({preventScroll:true}); }, 400); }
+  }
+  window.addEventListener("hashchange", daHash);
+  daHash();
+
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function(){});
+})();
+</script>
+</body>
+</html>
