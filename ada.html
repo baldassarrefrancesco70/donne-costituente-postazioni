@@ -34,6 +34,13 @@
   details{margin-top:10px}
   summary{font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--olive-dk);cursor:pointer;padding:6px 0}
   details p{margin:0 0 10px;font-size:16px}
+  .nascosto{display:none!important}
+  body.unica h2{display:none}
+  body.unica .traccia{display:none}
+  body.unica .traccia.qui{display:block;border-color:var(--line);box-shadow:none}
+  body.unica .traccia.qui details{display:block}
+  #solo{margin:4px 0 14px;font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  #solo a{color:var(--rust)}
   .fine{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;color:var(--muted);border-top:2px solid var(--line);margin-top:30px;padding-top:14px}
   .fine a{color:var(--rust)}
 </style>
@@ -50,6 +57,7 @@
 
   <p class="avviso"><b>Ada è un personaggio inventato</b> dalle studentesse e dagli studenti del Liceo «G.B. Vico» di Chieti, e la sua è una <b>voce sintetica</b>. I fatti che racconta sono veri; la sua storia personale è di fantasia. Sotto ogni audio c'è il testo completo.</p>
 
+  <div id="solo" class="nascosto"><a href="#" id="tutti">← Tutti i racconti di Ada</a></div>
   <div id="elenco"></div>
 
   <div class="fine">
@@ -122,12 +130,25 @@
     tracce.forEach(function(x){ x.el.classList.toggle("qui", x === t); });
     if (scorri) t.el.scrollIntoView({behavior:"smooth", block:"start"});
   }
-  // arrivo da un QR code: ada.html#ada-03 evidenzia e porta alla traccia giusta
+  // arrivo da un QR code: ada.html#ada-03 mostra solo quella traccia, con il link a tutte le altre
   function daHash(){
     var id = decodeURIComponent(location.hash.slice(1));
     var t = tracce.filter(function(x){ return x.id === id; })[0];
-    if (t){ segna(t, true); setTimeout(function(){ t.btn.focus({preventScroll:true}); }, 400); }
+    document.body.classList.toggle("unica", !!t);
+    document.getElementById("solo").classList.toggle("nascosto", !t);
+    if (t){
+      segna(t, false); window.scrollTo(0,0);
+      document.title = t.titolo + " — Ada racconta";
+      setTimeout(function(){ t.btn.focus({preventScroll:true}); }, 300);
+    } else {
+      tracce.forEach(function(x){ x.el.classList.remove("qui"); });
+      document.title = "Ada racconta — Le donne della Costituente";
+    }
   }
+  document.getElementById("tutti").addEventListener("click", function(e){
+    e.preventDefault(); history.pushState(null, "", location.pathname); audio.pause(); daHash(); window.scrollTo(0,0);
+  });
+  window.addEventListener("popstate", daHash);
   window.addEventListener("hashchange", daHash);
   daHash();
 
