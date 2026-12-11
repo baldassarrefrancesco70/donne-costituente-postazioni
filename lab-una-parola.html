@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Una parola di troppo — laboratorio · Le donne della Costituente</title>
+<style>
+  :root{--ink:#2A2520;--muted:#6B6257;--paper:#F4ECDC;--card:#FFFDF8;--line:#E2D6BF;--olive:#5E6B3A;--olive-dk:#46512A;--rust:#9A4A2C;--dc:#2D5F9A;--pci:#A33A2F;--psi:#B35A14;--ok:#2F6B3A;--ko:#9A2C2C}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55;-webkit-text-size-adjust:100%}
+  .ui{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:760px;margin:0 auto;padding:18px 16px 70px}
+  header{border-bottom:2px solid var(--line);padding-bottom:14px}
+  .kicker{font:700 12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  h1{font-size:clamp(28px,7vw,40px);line-height:1.05;margin:4px 0 6px}
+  .lead{margin:0;color:#4A433B}
+  .passi{display:flex;gap:6px;margin:16px 0 4px}
+  .passi span{flex:1;height:6px;border-radius:9px;background:#E3D8C2}
+  .passi span.on{background:var(--olive)}
+  .ada{display:flex;gap:12px;align-items:flex-start;margin:18px 0 12px}
+  .ada img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--olive);flex-shrink:0}
+  .ada .fum{background:#fff;border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:10px 14px;font-size:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 12px}
+  .testo{font-size:17px}
+  .etichetta{font:700 12px system-ui,-apple-system,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  mark{background:#F6D9A8;padding:0 2px;border-radius:3px}
+  mark.nuovo{background:#CFE3C4}
+  button{font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-radius:999px;padding:11px 18px;min-height:46px;cursor:pointer;border:1px solid #C8BBA0;background:#fff;color:var(--ink)}
+  button.pri{background:var(--olive);border-color:var(--olive);color:#fff}
+  button.pri:hover{background:var(--olive-dk)}
+  button:focus-visible,textarea:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+  button[disabled]{opacity:.45;cursor:default}
+  .scelte{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .esito{font-family:system-ui,-apple-system,sans-serif;font-size:15px;border-radius:10px;padding:10px 14px;margin:10px 0}
+  .esito.ok{background:#E3F0DF;color:var(--ok)}
+  .esito.ko{background:#F5E1DE;color:var(--ko)}
+  textarea{width:100%;min-height:90px;font:16px Georgia,serif;border:1px solid #C8BBA0;border-radius:10px;padding:10px;background:#fff}
+  blockquote{margin:0 0 10px;padding:8px 14px;border-left:4px solid var(--dc);background:#fff;font-size:16px}
+  blockquote.um{border-left-color:#888}
+  .fonte{font:13px system-ui,-apple-system,sans-serif;color:var(--muted);margin-top:4px}
+  .firme{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  .firme span{font:600 13px system-ui,-apple-system,sans-serif;color:#fff;border-radius:999px;padding:4px 10px}
+  .legenda{font:13px system-ui,-apple-system,sans-serif;color:var(--muted)}
+  .crono{list-style:none;margin:8px 0;padding:0}
+  .crono li{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 6px}
+  .crono .anno{font:700 15px system-ui,-apple-system,sans-serif;min-width:48px;color:var(--olive-dk)}
+  .crono .mv{display:flex;gap:4px;margin-left:auto}
+  .crono .mv button{min-height:40px;padding:6px 12px}
+  .nascosto{display:none!important}
+  .avanti{display:flex;justify-content:flex-end;margin-top:14px}
+  .piede{font:14px system-ui,-apple-system,sans-serif;color:var(--muted);border-top:2px solid var(--line);margin-top:30px;padding-top:12px}
+  .piede a{color:var(--rust)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">Le donne della Costituente · laboratorio da fare da soli · 15 minuti</div>
+  <h1>Una parola di troppo</h1>
+  <p class="lead">Che cosa cambia, in un articolo della Costituzione, togliendo una sola espressione?</p>
+  <div class="passi" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+</header>
+
+<!-- PASSO 1 -->
+<section class="passo" data-n="1">
+  <div class="ada"><img src="img/ada-volto.jpg" alt="Ada"><div class="fum">Ecco due versioni dello stesso articolo, quello sull'accesso agli uffici pubblici e alle cariche elettive. Una è del <b>Progetto</b> preparato dalla Commissione nel gennaio 1947, l'altra è il testo entrato nella Costituzione. Quale delle due è diventata legge?</div></div>
+  <div class="card"><div class="etichetta">Testo A</div><div class="testo" id="tA">Tutti i cittadini di ambo i sessi possono accedere agli uffici pubblici ed alle cariche elettive in condizioni di eguaglianza, <span class="d1">conformemente alle loro attitudini</span>, <span class="d2">secondo le norme stabilite dalla legge</span>.</div></div>
+  <div class="card"><div class="etichetta">Testo B</div><div class="testo" id="tB">Tutti i cittadini dell'uno o dell'altro sesso possono accedere agli uffici pubblici e alle cariche elettive in condizioni di eguaglianza, <span class="d3">secondo i requisiti stabiliti dalla legge</span>.</div></div>
+  <div class="scelte"><button type="button" data-r="A">È il testo A</button><button type="button" data-r="B">È il testo B</button></div>
+  <div id="es1" aria-live="polite"></div>
+  <div class="avanti nascosto" id="av1"><button class="pri" type="button" data-vai="2">Avanti →</button></div>
+</section>
+
+<!-- PASSO 2 -->
+<section class="passo nascosto" data-n="2">
+  <div class="ada"><img src="img/ada-volto.jpg" alt="Ada"><div class="fum">Nel Progetto c'era scritto che uomini e donne potevano accedere agli uffici pubblici <mark>conformemente alle loro attitudini</mark>. Sembra innocuo. Ma prova a pensarci: <b>chi avrebbe deciso quali sono le attitudini di una persona?</b> Scrivi un esempio di come quella parola avrebbe potuto escludere qualcuno.</div></div>
+  <textarea id="r2" aria-label="La tua risposta" placeholder="Per esempio: una ragazza che vuole diventare…"></textarea>
+  <div class="avanti"><button class="pri" type="button" id="b2">Ecco che cosa ne pensavano le costituenti →</button></div>
+  <div id="sv2" class="nascosto">
+    <div class="ada"><img src="img/ada-volto.jpg" alt="Ada"><div class="fum">Il 22 maggio 1947 tredici deputate, democristiane e comuniste insieme, firmarono lo stesso emendamento per cancellare quel limite. Toccò a Maria Federici spiegarlo in Aula.</div></div>
+    <div class="card">
+      <div class="etichetta">Le firmatarie dell'emendamento</div>
+      <div class="firme" id="firme"></div>
+      <div class="legenda"><span style="color:var(--dc)">●</span> Democrazia cristiana &nbsp; <span style="color:var(--pci)">●</span> Partito comunista</div>
+    </div>
+    <blockquote>Noi vediamo in questa formolazione due barriere che desideriamo siano abbattute.</blockquote>
+    <blockquote>Le attitudini non si provano se non col lavoro; escludere le donne da determinati lavori significherebbe non provare mai la loro attitudine a compierli.</blockquote>
+    <blockquote>Che cosa può far pensare che le donne non siano capaci di accedere a posti direttivi? [...] È un pregiudizio, un preconcetto.</blockquote>
+    <div class="fonte">Maria Federici, Assemblea Costituente, seduta del 22 maggio 1947, resoconto stenografico, pp. 4170-4171.</div>
+    <div class="avanti"><button class="pri" type="button" data-vai="3">Avanti →</button></div>
+  </div>
+</section>
+
+<!-- PASSO 3 -->
+<section class="passo nascosto" data-n="3">
+  <div class="ada"><img src="img/ada-volto.jpg" alt="Ada"><div class="fum">Le «attitudini» sparirono. Al loro posto arrivarono i <mark class="nuovo">requisiti stabiliti dalla legge</mark>. Fu Federici stessa ad accettarli: i requisiti, diceva, sono cose oggettive, come l'età o la forza fisica. Il relatore, Umberto Merlin, la mise così:</div></div>
+  <blockquote class="um">Accettereste di andare a fare le carceriere in un carcere di uomini?</blockquote>
+  <div class="fonte">Umberto Merlin (Democrazia cristiana), relatore, stessa seduta, p. 4172. Tra le risate dell'Aula, i due trovarono l'accordo: «così siamo d'accordo e facciamo la pace».</div>
+  <div class="card" style="margin-top:12px">
+    <div class="testo"><b>Secondo te: con i «requisiti» al posto delle «attitudini», le donne ebbero subito accesso a tutte le carriere pubbliche?</b></div>
+    <div class="scelte"><button type="button" data-r3="si">Sì, la barriera era caduta</button><button type="button" data-r3="no">No, non ancora</button></div>
+    <div id="es3" aria-live="polite"></div>
+  </div>
+  <div id="sv3" class="nascosto">
+    <div class="ada"><img src="img/ada-volto.jpg" alt="Ada"><div class="fum">Una legge del 1919 escludeva le donne dagli uffici pubblici che comportavano il potere di giudicare: la magistratura, per esempio. Con la formula dei «requisiti stabiliti dalla legge», quella legge restò in vigore. Metti in ordine queste quattro tappe, dalla più antica alla più recente: usa le frecce.</div></div>
+    <ol class="crono" id="crono"></ol>
+    <div class="avanti"><button class="pri" type="button" id="b3">Controlla l'ordine</button></div>
+    <div id="es3b" aria-live="polite"></div>
+    <div class="avanti nascosto" id="av3"><button class="pri" type="button" data-vai="4">Avanti →</button></div>
+  </div>
+</section>
+
+<!-- PASSO 4 -->
+<section class="passo nascosto" data-n="4">
+  <div class="ada"><img src="img/ada-volto.jpg" alt="Ada"><div class="fum">Dal 1948 al 1963: quindici anni per mantenere quella promessa. Le prime magistrate entrarono in servizio nel 1965. Una parola, in un articolo di legge, può aprire o chiudere una porta per anni.<br><br>Ultima domanda, per te: <b>c'è una parola, oggi, che esclude qualcuno senza sembrare?</b></div></div>
+  <textarea id="r4" aria-label="La tua risposta"></textarea>
+  <div class="fonte">Le risposte restano solo su questo dispositivo: non vengono inviate a nessuno.</div>
+  <div class="avanti"><button type="button" id="ricomincia">Ricomincia</button></div>
+</section>
+
+<div class="piede">
+  Ada è un personaggio inventato dagli studenti del Liceo «G.B. Vico» di Chieti. Le citazioni sono tratte dai resoconti dell'Assemblea Costituente.<br>
+  <a href="ada.html">Ascolta Ada</a> · <a href="lab-quanto-tempo.html">Laboratorio «Quanto ci è voluto?»</a> · <a href="index.html#telefono">Il telefono</a>
+</div>
+</div>
+
+<script>
+(function(){
+  var passi = document.querySelectorAll(".passo");
+  var barre = document.querySelectorAll(".passi span");
+  function vai(n){
+    passi.forEach(function(p){ p.classList.toggle("nascosto", +p.dataset.n !== n); });
+    barre.forEach(function(b,i){ b.classList.toggle("on", i < n); });
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+  document.querySelectorAll("[data-vai]").forEach(function(b){ b.addEventListener("click", function(){ vai(+b.dataset.vai); }); });
+  vai(1);
+
+  // passo 1
+  document.querySelectorAll("[data-r]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var ok = b.dataset.r === "B";
+      document.querySelector("#tA .d1").outerHTML = '<mark>conformemente alle loro attitudini</mark>';
+      var d2 = document.querySelector("#tA .d2"); if (d2) d2.outerHTML = '<mark>secondo le norme stabilite dalla legge</mark>';
+      var d3 = document.querySelector("#tB .d3"); if (d3) d3.outerHTML = '<mark class="nuovo">secondo i requisiti stabiliti dalla legge</mark>';
+      document.getElementById("es1").innerHTML = '<div class="esito '+(ok?'ok':'ko')+'">'+
+        (ok ? 'Esatto: il testo B è l\'articolo 51 della Costituzione (1948).' : 'No: il testo A è quello del Progetto; il testo B è l\'articolo 51 della Costituzione (1948).')+
+        ' Guarda le parti evidenziate: le «attitudini» sono sparite, le «norme» sono diventate «requisiti».</div>';
+      document.querySelectorAll("[data-r]").forEach(function(x){ x.disabled = true; });
+      document.getElementById("av1").classList.remove("nascosto");
+    });
+  });
+
+  // passo 2
+  var FIRME = [["Maria Federici","dc"],["Maria De Unterrichter Jervolino","dc"],["Angela Guidi Cingolani","dc"],["Teresa Noce","pci"],["Nilde Iotti","pci"],["Filomena Delli Castelli","dc"],["Maria Nicotra","dc"],["Angela Gotelli","dc"],["Nadia Gallico Spano","pci"],["Vittoria Titomanlio","dc"],["Teresa Mattei","pci"],["Laura Bianchini","dc"],["Rita Montagnana","pci"]];
+  document.getElementById("firme").innerHTML = FIRME.map(function(f){ return '<span style="background:var(--'+f[1]+')">'+f[0]+'</span>'; }).join("");
+  document.getElementById("b2").addEventListener("click", function(){
+    document.getElementById("sv2").classList.remove("nascosto"); this.parentNode.classList.add("nascosto");
+  });
+
+  // passo 3
+  document.querySelectorAll("[data-r3]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var ok = b.dataset.r3 === "no";
+      document.getElementById("es3").innerHTML = '<div class="esito '+(ok?'ok':'ko')+'">'+(ok?'Proprio così.':'Purtroppo no.')+' La parola «requisiti» lasciò al legislatore la possibilità di continuare a escludere le donne.</div>';
+      document.querySelectorAll("[data-r3]").forEach(function(x){ x.disabled = true; });
+      document.getElementById("sv3").classList.remove("nascosto");
+    });
+  });
+  var TAPPE = [
+    [1948,"La Costituzione entra in vigore: l'articolo 51 parla di «requisiti stabiliti dalla legge»."],
+    [1956,"Una legge ammette le donne come giudici popolari nelle Corti d'assise e nei tribunali per i minorenni. Non ancora come magistrate."],
+    [1960,"La Corte costituzionale, su ricorso di una giovane laureata, Rosa Oliva, dichiara illegittima la norma del 1919 che escludeva le donne."],
+    [1963,"Una legge apre alle donne tutti gli uffici pubblici e le professioni, magistratura compresa."]
+  ];
+  var ordine = [2,0,3,1];
+  var lista = document.getElementById("crono");
+  function disegna(rivela){
+    lista.innerHTML = ordine.map(function(i,pos){
+      var t = TAPPE[i];
+      return '<li><span class="anno">'+(rivela?t[0]:'?')+'</span><span>'+t[1]+'</span>'+
+        (rivela?'':'<span class="mv"><button type="button" aria-label="Sposta su" data-su="'+pos+'"'+(pos===0?' disabled':'')+'>↑</button><button type="button" aria-label="Sposta giù" data-giu="'+pos+'"'+(pos===ordine.length-1?' disabled':'')+'>↓</button></span>')+'</li>';
+    }).join("");
+    lista.querySelectorAll("[data-su]").forEach(function(b){ b.addEventListener("click", function(){ var p=+b.dataset.su; var x=ordine[p]; ordine[p]=ordine[p-1]; ordine[p-1]=x; disegna(false); lista.querySelectorAll("[data-su]")[p-1] && lista.querySelectorAll("[data-su]")[p-1].focus(); }); });
+    lista.querySelectorAll("[data-giu]").forEach(function(b){ b.addEventListener("click", function(){ var p=+b.dataset.giu; var x=ordine[p]; ordine[p]=ordine[p+1]; ordine[p+1]=x; disegna(false); lista.querySelectorAll("[data-giu]")[p+1] && lista.querySelectorAll("[data-giu]")[p+1].focus(); }); });
+  }
+  disegna(false);
+  document.getElementById("b3").addEventListener("click", function(){
+    var giusti = ordine.filter(function(v,i){ return v===i; }).length;
+    var es = document.getElementById("es3b");
+    if (giusti === 4){
+      es.innerHTML = '<div class="esito ok">Ordine giusto! Ecco gli anni.</div>';
+      disegna(true); this.parentNode.classList.add("nascosto"); document.getElementById("av3").classList.remove("nascosto");
+    } else {
+      es.innerHTML = '<div class="esito ko">'+giusti+' tappe su 4 al posto giusto. Riprova, oppure <button type="button" id="mostra">mostra la soluzione</button></div>';
+      document.getElementById("mostra").addEventListener("click", function(){ ordine=[0,1,2,3]; disegna(true); es.innerHTML=''; document.getElementById("b3").parentNode.classList.add("nascosto"); document.getElementById("av3").classList.remove("nascosto"); });
+    }
+  });
+
+  // passo 4: le risposte restano sul dispositivo
+  ["r2","r4"].forEach(function(id){
+    var t = document.getElementById(id);
+    try { t.value = localStorage.getItem("lab1-"+id) || ""; } catch(e){}
+    t.addEventListener("input", function(){ try { localStorage.setItem("lab1-"+id, t.value); } catch(e){} });
+  });
+  document.getElementById("ricomincia").addEventListener("click", function(){
+    try { localStorage.removeItem("lab1-r2"); localStorage.removeItem("lab1-r4"); } catch(e){}
+    location.reload();
+  });
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function(){});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanto ci è voluto? — laboratorio · Le donne della Costituente</title>
+<style>
+  :root{--ink:#2A2520;--muted:#6B6257;--paper:#F4ECDC;--card:#FFFDF8;--line:#E2D6BF;--olive:#5E6B3A;--olive-dk:#46512A;--rust:#9A4A2C;--ok:#2F6B3A;--ko:#9A2C2C}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55;-webkit-text-size-adjust:100%}
+  .wrap{max-width:760px;margin:0 auto;padding:18px 16px 70px}
+  header{border-bottom:2px solid var(--line);padding-bottom:14px}
+  .kicker{font:700 12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  h1{font-size:clamp(28px,7vw,40px);line-height:1.05;margin:4px 0 6px}
+  .lead{margin:0;color:#4A433B}
+  .ada{display:flex;gap:12px;align-items:flex-start;margin:18px 0 12px}
+  .ada img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--olive);flex-shrink:0}
+  .ada .fum{background:#fff;border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:10px 14px;font-size:16px}
+  .legge{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px}
+  .legge .tit{font-size:17px;font-weight:700}
+  .legge .cosa{font-size:15px;color:#4A433B;margin:2px 0 8px}
+  .dec{display:flex;flex-wrap:wrap;gap:6px}
+  .dec button{font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border:1px solid #C8BBA0;background:#fff;color:var(--ink);border-radius:999px;padding:8px 12px;min-height:42px;cursor:pointer}
+  .dec button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .dec button:focus-visible,.pri:focus-visible,textarea:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+  .esito{font:15px system-ui,-apple-system,sans-serif;margin-top:8px;border-radius:8px;padding:6px 10px}
+  .esito.ok{background:#E3F0DF;color:var(--ok)}
+  .esito.ko{background:#F5E1DE;color:var(--ko)}
+  .pri{font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-radius:999px;padding:11px 18px;min-height:46px;cursor:pointer;background:var(--olive);border:1px solid var(--olive);color:#fff}
+  .pri[disabled]{opacity:.45;cursor:default}
+  .avanti{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;flex-wrap:wrap;align-items:center}
+  .conta{font:14px system-ui,-apple-system,sans-serif;color:var(--muted)}
+  .nascosto{display:none!important}
+  /* linea del tempo */
+  .linea{position:relative;margin:18px 0 8px;padding-left:64px}
+  .linea:before{content:"";position:absolute;left:46px;top:6px;bottom:6px;width:3px;background:var(--olive);border-radius:3px}
+  .tappa{position:relative;margin:0 0 12px}
+  .tappa .a{position:absolute;left:-68px;top:0;width:38px;text-align:right;font:700 15px system-ui,-apple-system,sans-serif;color:var(--olive-dk)}
+  .tappa:before{content:"";position:absolute;left:-23px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--card);border:3px solid var(--olive)}
+  .tappa.zero:before{background:var(--rust);border-color:var(--rust)}
+  .tappa .dopo{font:13px system-ui,-apple-system,sans-serif;color:var(--rust);font-weight:700}
+  textarea{width:100%;min-height:90px;font:16px Georgia,serif;border:1px solid #C8BBA0;border-radius:10px;padding:10px;background:#fff}
+  .fonte{font:13px system-ui,-apple-system,sans-serif;color:var(--muted);margin-top:4px}
+  .piede{font:14px system-ui,-apple-system,sans-serif;color:var(--muted);border-top:2px solid var(--line);margin-top:30px;padding-top:12px}
+  .piede a{color:var(--rust)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">Le donne della Costituente · laboratorio da fare da soli · 10 minuti</div>
+  <h1>Quanto ci è voluto?</h1>
+  <p class="lead">Quanto tempo separa un principio scritto nella Costituzione dalla legge che lo mette in pratica?</p>
+</header>
+
+<section id="gioco">
+  <div class="ada"><img src="img/ada-volto.jpg" alt="Ada"><div class="fum">Il primo gennaio 1948 la Costituzione dice che i cittadini sono uguali <b>«senza distinzione di sesso»</b>. Ecco otto leggi che hanno trasformato quella frase in diritti concreti. Per ciascuna, scegli <b>in che decennio</b> secondo te è stata approvata.</div></div>
+  <div id="leggi"></div>
+  <div class="avanti"><span class="conta" id="conta"></span><button class="pri" type="button" id="verifica" disabled>Scopri le date</button></div>
+</section>
+
+<section id="risultato" class="nascosto">
+  <div class="ada"><img src="img/ada-volto.jpg" alt="Ada"><div class="fum" id="commento"></div></div>
+  <div class="linea" id="linea"></div>
+  <div class="fonte">Fonte delle date: Senato della Repubblica, <i>Senza distinzione di sesso</i>, 2023.</div>
+  <div class="ada"><img src="img/ada-volto.jpg" alt="Ada"><div class="fum">L'ultima domanda è la più difficile: <b>perché un principio scritto nel 1948 ha avuto bisogno di trent'anni, e anche di più, per diventare legge?</b></div></div>
+  <textarea id="perche" aria-label="La tua risposta"></textarea>
+  <div class="fonte">La risposta resta solo su questo dispositivo.</div>
+  <div class="avanti"><button class="pri" type="button" id="ricomincia">Ricomincia</button></div>
+</section>
+
+<div class="piede">
+  Ada è un personaggio inventato dagli studenti del Liceo «G.B. Vico» di Chieti.<br>
+  <a href="ada.html#ada-09">Ascolta Ada: promesse, riserve, conquiste</a> · <a href="lab-una-parola.html">Laboratorio «Una parola di troppo»</a>
+</div>
+</div>
+
+<script>
+(function(){
+  var DEC = [["1950","anni '50"],["1960","anni '60"],["1970","anni '70"],["1980","anni '80"],["1990","anni '90"],["2000","2000 e oltre"]];
+  // ordine di presentazione mescolato; anno vero = campo a
+  var LEGGI = [
+    {a:1975, t:"Riforma del diritto di famiglia", c:"Marito e moglie hanno gli stessi diritti e doveri; sparisce il «capofamiglia»."},
+    {a:1958, t:"Legge Merlin", c:"Chiude le case di tolleranza: lo Stato smette di regolare la prostituzione."},
+    {a:2003, t:"Modifica dell'articolo 51 della Costituzione", c:"La Repubblica promuove con appositi provvedimenti le pari opportunità tra donne e uomini."},
+    {a:1950, t:"Tutela delle lavoratrici madri", c:"Vietato licenziare una lavoratrice durante la gravidanza; congedo di maternità."},
+    {a:1981, t:"Abrogazione del delitto d'onore", c:"Cancellati le pene ridotte per chi uccide «per causa d'onore» e il matrimonio riparatore."},
+    {a:1963, t:"Le donne in tutti gli uffici pubblici", c:"Le donne possono entrare in ogni carriera pubblica, anche in magistratura."},
+    {a:1977, t:"Parità di trattamento nel lavoro", c:"Vietata ogni discriminazione tra uomini e donne nell'accesso al lavoro e nella retribuzione."},
+    {a:1956, t:"Donne giudici popolari", c:"Le donne possono far parte delle giurie delle Corti d'assise e dei tribunali per i minorenni."}
+  ];
+  var scelte = {};
+  var box = document.getElementById("leggi");
+  function decennio(a){ return a >= 2000 ? "2000" : String(Math.floor(a/10)*10); }
+
+  LEGGI.forEach(function(l,i){
+    var el = document.createElement("div"); el.className = "legge";
+    el.innerHTML = '<div class="tit">'+l.t+'</div><div class="cosa">'+l.c+'</div><div class="dec" role="group" aria-label="Decennio per: '+l.t+'">'+
+      DEC.map(function(d){ return '<button type="button" aria-pressed="false" data-i="'+i+'" data-d="'+d[0]+'">'+d[1]+'</button>'; }).join("")+'</div><div class="es"></div>';
+    box.appendChild(el); l.el = el;
+  });
+  box.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-d]"); if (!b || b.disabled) return;
+    var i = +b.dataset.i; scelte[i] = b.dataset.d;
+    LEGGI[i].el.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); });
+    var n = Object.keys(scelte).length;
+    document.getElementById("conta").textContent = n + " su " + LEGGI.length;
+    document.getElementById("verifica").disabled = n < LEGGI.length;
+  });
+
+  document.getElementById("verifica").addEventListener("click", function(){
+    var giuste = 0, anticipo = 0;
+    LEGGI.forEach(function(l,i){
+      var ok = scelte[i] === decennio(l.a);
+      if (ok) giuste++; else if (+scelte[i] < +decennio(l.a)) anticipo++;
+      l.el.querySelectorAll("button").forEach(function(x){ x.disabled = true; });
+      l.el.querySelector(".es").innerHTML = '<div class="esito '+(ok?'ok':'ko')+'">'+(ok?'Giusto: ':'Era il ')+l.a+' — '+(l.a-1948)+' anni dopo la Costituzione.</div>';
+    });
+    var c = "Hai indovinato " + giuste + (giuste===1?" decennio":" decenni") + " su 8. ";
+    if (anticipo >= 3) c += "Hai spesso pensato a date più vicine al 1948 di quelle vere: capita a quasi tutti. Ci si aspetta che, una volta scritto un principio, le leggi arrivino presto. ";
+    c += "Ecco la linea del tempo: in media sono passati " + Math.round(LEGGI.reduce(function(s,l){ return s + l.a - 1948; },0)/LEGGI.length) + " anni.";
+    document.getElementById("commento").textContent = c;
+    var ord = LEGGI.slice().sort(function(a,b){ return a.a - b.a; });
+    document.getElementById("linea").innerHTML =
+      '<div class="tappa zero"><span class="a">1948</span><b>La Costituzione</b>: uguaglianza «senza distinzione di sesso».</div>' +
+      ord.map(function(l){ return '<div class="tappa"><span class="a">'+l.a+'</span><b>'+l.t+'</b>. '+l.c+' <span class="dopo">+'+(l.a-1948)+' anni</span></div>'; }).join("");
+    document.getElementById("verifica").parentNode.classList.add("nascosto");
+    document.getElementById("risultato").classList.remove("nascosto");
+    document.getElementById("risultato").scrollIntoView({behavior:"smooth"});
+  });
+
+  var t = document.getElementById("perche");
+  try { t.value = localStorage.getItem("lab2-perche") || ""; } catch(e){}
+  t.addEventListener("input", function(){ try { localStorage.setItem("lab2-perche", t.value); } catch(e){} });
+  document.getElementById("ricomincia").addEventListener("click", function(){ try { localStorage.removeItem("lab2-perche"); } catch(e){} location.reload(); });
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function(){});
+})();
+</script>
+</body>
+</html>
