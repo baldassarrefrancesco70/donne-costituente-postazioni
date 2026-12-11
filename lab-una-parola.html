@@ -47,6 +47,14 @@
   .crono .anno{font:700 15px system-ui,-apple-system,sans-serif;min-width:48px;color:var(--olive-dk)}
   .crono .mv{display:flex;gap:4px;margin-left:auto}
   .crono .mv button{min-height:40px;padding:6px 12px}
+  .dialogo{margin:6px 0 4px}
+  .battuta{background:#fff;border:1px solid var(--line);border-left:5px solid var(--dc);border-radius:10px;padding:10px 14px;margin:0 0 8px}
+  .battuta.um{border-left-color:#7C8BA3;margin-right:28px}
+  .battuta.mf{margin-left:28px}
+  .battuta .chi{font:700 14px system-ui,-apple-system,sans-serif;margin-bottom:4px}
+  .battuta .chi span{font-weight:400;color:var(--muted)}
+  .battuta p{margin:0 0 8px;font-size:16px}
+  .battuta .nota{font:14px system-ui,-apple-system,sans-serif;color:#4A433B;background:#F7F1E4;border-radius:8px;padding:6px 10px}
   .nascosto{display:none!important}
   .avanti{display:flex;justify-content:flex-end;margin-top:14px}
   .piede{font:14px system-ui,-apple-system,sans-serif;color:var(--muted);border-top:2px solid var(--line);margin-top:30px;padding-top:12px}
@@ -94,11 +102,23 @@
 
 <!-- PASSO 3 -->
 <section class="passo nascosto" data-n="3">
-  <div class="ada"><img src="img/ada-volto.jpg" alt="Ada"><div class="fum">Le «attitudini» sparirono. Al loro posto arrivarono i <mark class="nuovo">requisiti stabiliti dalla legge</mark>. Fu Federici stessa ad accettarli: i requisiti, diceva, sono cose oggettive, come l'età o la forza fisica. Il relatore, Umberto Merlin, la mise così:</div></div>
-  <blockquote class="um">Accettereste di andare a fare le carceriere in un carcere di uomini?</blockquote>
-  <div class="fonte">Umberto Merlin (Democrazia cristiana), relatore, stessa seduta, p. 4172. Tra le risate dell'Aula, i due trovarono l'accordo: «così siamo d'accordo e facciamo la pace».</div>
+  <div class="ada"><img src="img/ada-volto.jpg" alt="Ada"><div class="fum">Federici chiedeva di togliere <b>due</b> espressioni: «conformemente alle loro attitudini» e «secondo le norme stabilite dalla legge». Le rispose il relatore, cioè il deputato che parlava a nome della Commissione: <b>Umberto Merlin</b>, democristiano. Attenzione: nessuna parentela con Lina Merlin, la socialista. Ecco come andò lo scambio, con le parole del resoconto.</div></div>
+  <div class="dialogo">
+    <div class="battuta um"><div class="chi">Umberto Merlin <span>relatore, Democrazia cristiana</span></div>
+      <p>Per quanto riguarda l'ottima collega onorevole Federici, che è così buona, ma quando si tratta di difendere i diritti delle donne diventa così fiera, io credevo che la Commissione l'avesse pienamente soddisfatta. [...]</p>
+      <p>Ma è proprio possibile che nella Carta costituzionale non ammettiamo in nessun modo che il legislatore ordinario possa, eventualmente, credere le donne inadatte per qualche funzione? Io, per esempio, vi domanderei: accettereste di andare a fare le carceriere in un carcere di uomini?</p>
+      <div class="nota">In altre parole: lasciamo alla legge il potere di dire quali lavori non sono adatti alle donne.</div></div>
+    <div class="battuta mf"><div class="chi">Maria Federici <span>Democrazia cristiana</span></div>
+      <p>Volevo far presente all'onorevole Merlin che forse egli non mi ha ascoltato bene quando io ho parlato. Io accetterei i «requisiti stabiliti dalla legge».</p>
+      <div class="nota">Lo aveva spiegato poco prima con un esempio: in un ospedale c'è la medichessa e c'è la portantina. Se una donna viene scelta per un incarico e non per un altro, dev'essere per requisiti precisi, come l'età o la robustezza, non per un giudizio sulle «attitudini» delle donne in quanto donne. Per lei <i>parlare di requisiti è cosa ben diversa che parlare di attitudini</i>.</div></div>
+    <div class="battuta um"><div class="chi">Umberto Merlin</div>
+      <p>Accettiamo questa aggiunta: così siamo d'accordo e facciamo la pace.</p>
+      <div class="nota">Il resoconto annota: <i>(Si ride)</i>.</div></div>
+  </div>
+  <div class="fonte">Assemblea Costituente, seduta del 22 maggio 1947, resoconto stenografico, pp. 4170-4172.</div>
+  <div class="ada"><img src="img/ada-volto.jpg" alt="Ada"><div class="fum">Così nell'articolo entrarono i <mark class="nuovo">requisiti stabiliti dalla legge</mark>. Le «attitudini» sparirono, e tutti uscirono soddisfatti dall'Aula. Federici pensava di aver chiuso la porta alle discriminazioni; Merlin pensava di averla lasciata socchiusa. Chi aveva ragione?</div></div>
   <div class="card" style="margin-top:12px">
-    <div class="testo"><b>Secondo te: con i «requisiti» al posto delle «attitudini», le donne ebbero subito accesso a tutte le carriere pubbliche?</b></div>
+    <div class="testo"><b>Secondo te: con i «requisiti» al posto delle «attitudini», le donne ebbero subito accesso a tutte le carriere pubbliche, magistratura compresa?</b></div>
     <div class="scelte"><button type="button" data-r3="si">Sì, la barriera era caduta</button><button type="button" data-r3="no">No, non ancora</button></div>
     <div id="es3" aria-live="polite"></div>
   </div>
