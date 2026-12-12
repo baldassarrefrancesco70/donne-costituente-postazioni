@@ -250,9 +250,12 @@
       if(pr && pr.then) pr.then(function(){ if(tel.src===silent) tel.pause(); },function(){});
     }catch(e){}
   }
+  /* Sui tablet della mostra (indirizzo con ?postazione) tutti gli audio si scaricano subito e restano disponibili offline.
+     Da smartphone (QR) ogni audio si scarica solo quando lo si ascolta, per non consumare dati. */
+  var POSTAZIONE = /[?&]postazione\b/.test(location.search);
   PANNELLI.forEach(function(p){
     if(!p.file){ p.state="missing"; return; }
-    if(location.protocol==="file:"){ p.url=p.file; p.state="ready"; return; }
+    if(location.protocol==="file:" || !POSTAZIONE){ p.url=p.file; p.state="ready"; return; }
     fetch(p.file,{cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.blob(); })
       .then(function(b){ if(!b.size) throw new Error("vuoto"); p.url=URL.createObjectURL(b); p.state="ready"; if(window.__statusPostazioni) window.__statusPostazioni(); })
       .catch(function(){ p.state="missing"; if(window.__statusPostazioni) window.__statusPostazioni(); });
@@ -498,7 +501,8 @@
 
   /* --- caricamento dei file audio (come blob: funziona anche offline dopo il primo caricamento) --- */
   function setReady(s, src){
-    var el=new Audio(); el.preload="auto"; el.src=src; s.el=el; s.state="ready";
+    var el=new Audio(); el.preload= POSTAZIONE ? "auto" : "none"; s.el=el; s.state="ready";
+    if(POSTAZIONE || location.protocol==="file:") el.src=src; else s.lazySrc=src;   // da smartphone il file vero si carica solo all'ascolto
     el.addEventListener("ended",function(){ s.ended=true; updateRadio(); });
     el.addEventListener("error",function(){ if(s.state==="ready"){ s.state="missing"; s.el=null; status(); updateRadio(); } });
   }
@@ -515,6 +519,7 @@
       el.addEventListener("error",function(){ s.state="missing"; status(); updateRadio(); });
       el.src=s.c.file; return;
     }
+    if(!POSTAZIONE){ setReady(s, s.c.file); return; }
     fetch(s.c.file,{cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.blob(); })
       .then(function(b){ if(!b.size) throw new Error("vuoto"); setReady(s, URL.createObjectURL(b)); status(); updateRadio(); })
       .catch(function(){ s.state="missing"; status(); updateRadio(); });
@@ -549,6 +554,7 @@
   function unlockAll(){   // iPad/Safari: sblocca la riproduzione durante il tocco su «Accendi»
     ALL.forEach(function(s){
       if(!s.el) return;
+      if(s.lazySrc && !s.real){ if(!window.__silenzio) window.__silenzio=silentWav(); s.el.src=window.__silenzio; }
       wire(s);
       var m=s.el.muted; s.el.muted=true;
       var p; try{ p=s.el.play(); }catch(e){}
@@ -618,6 +624,7 @@
     if(playing){
       if(current!==nr.s){ current=nr.s; try{ current.el.currentTime=0; }catch(e){} }
       setVoice(current, vol*Math.pow(strength,1.6)*1.4);
+      if(current.lazySrc && !current.real){ current.real=true; current.ended=false; current.el.src=current.lazySrc; }
       if(current.el.paused){ var p; try{ p=current.el.play(); }catch(e){} if(p && p.catch) p.catch(function(){}); }
     }
     if(txtBtn.getAttribute("aria-expanded")==="true") showTranscript(on && inRange ? nr.s : null);
