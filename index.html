@@ -707,7 +707,8 @@
 
   /* ---------- navigazione e schermo intero ---------- */
   function route(){
-    var v = location.hash==="#radio" ? "radio" : "telefono";
+    var stz = /^#radio-(notiziari|interviste)-(\d{1,2})$/.exec(location.hash);
+    var v = (location.hash==="#radio" || stz) ? "radio" : "telefono";
     var linea = /^#telefono-(\d{1,2})$/.exec(location.hash);
     document.getElementById("telefono").classList.toggle("on", v==="telefono");
     document.getElementById("radio").classList.toggle("on", v==="radio");
@@ -721,6 +722,16 @@
       number=linea[1]; showNum();
       kp.classList.add("on"); kpBtn.setAttribute("aria-expanded","true"); kpBtn.textContent="Nascondi la tastiera";
       msg.textContent="Pannello "+number+": "+byNum[number].nome+". Premi «Chiama» per ascoltare, oppure componi un altro numero.";
+    }
+    // collegamento diretto a una stazione (index.html#radio-interviste-1): la radio è già sintonizzata, basta premere «Accendi»
+    if(stz){
+      var k = stz[1]==="interviste" ? 1 : 0, st = BANDS[k].st[+stz[2]-1];
+      if(st){
+        if(current){ stopStation(current,true); current=null; }
+        band=k; STATIONS=BANDS[k].st; drawStations();
+        bandBtns.forEach(function(x){ x.setAttribute("aria-pressed", +x.dataset.band===k ? "true":"false"); });
+        tune=st.v; updateRadio();
+      }
     }
   }
   window.addEventListener("hashchange",route); route(); updateRadio();
