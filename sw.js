@@ -1,8 +1,8 @@
 /* Service worker: tiene una copia di pagine e audio per usare le postazioni anche senza rete.
    Strategia "prima la rete": se c'è connessione scarica la versione aggiornata e la salva;
    se la rete manca usa la copia salvata. */
-var CACHE = "postazioni-v5";
-var BASE = ["./", "index.html", "intro.html", "ada.html", "lab-una-parola.html", "lab-quanto-tempo.html", "contenuti/ada.js", "img/ada-volto.jpg", "contenuti/radio.js", "contenuti/telefono.js"];
+var CACHE = "postazioni-v6";
+var BASE = ["./", "index.html", "intro.html", "ada.html", "pannelli.html", "lab-una-parola.html", "lab-quanto-tempo.html", "contenuti/ada.js", "img/ada-volto.jpg", "contenuti/radio.js", "contenuti/telefono.js"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(BASE); }).catch(function () {}));
