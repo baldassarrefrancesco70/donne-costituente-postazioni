@@ -109,14 +109,15 @@
   .namesbtn{font:inherit;font-size:14px;font-weight:600;border:1px dashed #9AA3AD;background:transparent;color:var(--ink);border-radius:999px;padding:9px 14px;min-height:44px;cursor:pointer}
   .namesbtn[aria-pressed="true"]{background:#E6E9EE}
   @media (max-width:520px){ .cover .tile .lb{display:none} }
+
+  /* due pagine dallo stesso file: volti.html (solo il pannello interattivo), introduzione.html (solo il testo) */
+  body.solo-volti .stats, body.solo-volti .solo-testo-el, body.solo-volti #paneltext, body.solo-volti .note{display:none!important}
+  body.solo-testo .cover, body.solo-testo .filters, body.solo-testo .legend, body.solo-testo .hint.center{display:none!important}
+  body.solo-volti .wrap{padding-top:12px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="top">
-    <span class="kicker">Le donne della Costituente · Mostra aumentata</span>
-    <span class="pill">Pannello 2 · Introduzione</span>
-  </header>
 
   <div class="cover" id="mosaic" role="group" aria-label="Pannello di copertina: tocca un volto">
     <img class="coverimg" id="coverimg" alt="Pannello di copertina della mostra: i volti delle 21 costituenti">
@@ -138,8 +139,8 @@
     <div class="stat"><b>556</b><span>deputati in tutto</span></div>
   </div>
 
-  <h2>Il testo del pannello</h2>
-  <p class="hint">I nomi sottolineati aprono la carta d'identità.</p>
+  <h2 class="solo-testo-el">Il testo del pannello</h2>
+  <p class="hint solo-testo-el">I nomi sottolineati aprono la carta d'identità.</p>
   <div class="panel" id="paneltext"></div>
   <p class="note">Nota di curatela: i ritratti sono quelli dei pannelli della mostra. Rispetto al pannello stampato, il cognome «Minelli» è corretto in Minella; i dati delle schede vengono dai pannelli della mostra, con alcune correzioni verificate sulle pubblicazioni della Camera dei deputati. Le relazioni alla Commissione dei 75 sono consultabili nel volume <a href="https://giovani.camera.it/public/documenti/Le21donnedellaCostituente.pdf">Le 21 deputate all'Assemblea costituente</a> (Camera dei deputati, 2023).</p>
 </div>
