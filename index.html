@@ -708,12 +708,20 @@
   /* ---------- navigazione e schermo intero ---------- */
   function route(){
     var v = location.hash==="#radio" ? "radio" : "telefono";
+    var linea = /^#telefono-(\d{1,2})$/.exec(location.hash);
     document.getElementById("telefono").classList.toggle("on", v==="telefono");
     document.getElementById("radio").classList.toggle("on", v==="radio");
     document.getElementById("tab-telefono").setAttribute("aria-current", v==="telefono"?"page":"false");
     document.getElementById("tab-radio").setAttribute("aria-current", v==="radio"?"page":"false");
     if(v!=="radio" && on){ powerBtn.click(); }
     if(v!=="telefono"){ try{ tel.pause(); tel.onended=null; }catch(e){} clearCall(); resetPhone(); }
+    // collegamento diretto a una linea (index.html#telefono-7): il numero è già composto, basta premere «Chiama»
+    if(linea && byNum[linea[1]]){
+      try{ tel.pause(); tel.onended=null; }catch(e){} clearCall(); resetPhone();
+      number=linea[1]; showNum();
+      kp.classList.add("on"); kpBtn.setAttribute("aria-expanded","true"); kpBtn.textContent="Nascondi la tastiera";
+      msg.textContent="Pannello "+number+": "+byNum[number].nome+". Premi «Chiama» per ascoltare, oppure componi un altro numero.";
+    }
   }
   window.addEventListener("hashchange",route); route(); updateRadio();
   if("serviceWorker" in navigator && location.protocol==="https:"){ try{ navigator.serviceWorker.register("sw.js"); }catch(e){} }
